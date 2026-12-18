@@ -8,7 +8,7 @@ import { AppFrame, Brand, PageHeader, palette, PrimaryButton, SectionHeading, Su
 import { WebCameraCapture, type CapturedWebPhoto } from "@/components/web-camera-capture";
 import { useLabelens } from "@/lib/labelens-state";
 import { assessProfile, type EvidenceSignal, type ScanResult, type SourceRecord } from "@/shared/label-analysis";
-import { trpc } from "@/lib/trpc";
+import { getApiBaseUrl } from "@/constants/oauth";
 
 type SelectedPhoto = { uri: string; base64: string; mimeType: "image/jpeg" | "image/png" | "image/webp" };
 
@@ -52,10 +52,7 @@ export default function ScanScreen() {
   const [cameraActive, setCameraActive] = useState(false);
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const scan = trpc.label.scan.useMutation({
-    onSuccess: (data) => { setScanResult(data); addScan(data); setErrorMessage(""); },
-    onError: (error) => setErrorMessage(error.message || "Something interrupted the scan. Please try again."),
-  });
+  const [isScanning, setIsScanning] = useState(false);
   const selectedHistory = historyId ? history.find((entry) => entry.id === historyId) : undefined;
   const result = selectedHistory?.result ?? scanResult;
 
@@ -115,10 +112,33 @@ export default function ScanScreen() {
     router.setParams({ historyId: undefined });
   }
 
-  function runScan() {
-    if (!photo || scan.isPending) return;
+  async function runScan() {
+    if (!photo || isScanning) return;
     setErrorMessage("");
-    scan.mutate({ imageBase64: photo.base64, mimeType: photo.mimeType });
+    setIsScanning(true);
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/scan`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ imageBase64: photo.base64, mimeType: photo.mimeType }),
+      });
+      const contentType = response.headers.get("content-type") ?? "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("The scan service returned an unexpected response. Please try again later.");
+      }
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error?.message || "The scan could not be completed. Please try again.");
+      }
+      const result = data as ScanResult;
+      setScanResult(result);
+      addScan(result);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Something interrupted the scan. Please try again.");
+    } finally {
+      setIsScanning(false);
+    }
   }
 
   const assessment = result ? assessProfile(result, profile) : null;
@@ -168,11 +188,11 @@ export default function ScanScreen() {
       {photo ? (
         <View style={[styles.photoActions, isDesktop && styles.noHorizontalMargin]}>
           <Text style={styles.readyText}><Ionicons name="checkmark-circle" size={15} color="#47785B" />  Label photo ready to read</Text>
-          <PrimaryButton title={scan.isPending ? "Reading your label…" : "Analyze ingredients"} icon="scan-outline" onPress={runScan} disabled={scan.isPending} />
+          <PrimaryButton title={isScanning ? "Reading your label…" : "Analyze ingredients"} icon="scan-outline" onPress={() => void runScan()} disabled={isScanning} />
         </View>
       ) : null}
 
-      {scan.isPending ? (
+      {isScanning ? (
         <Surface style={[styles.loadingCard, isDesktop && styles.noHorizontalMargin]}>
           <ActivityIndicator color={palette.ink} />
           <View style={{ flex: 1 }}><Text style={styles.loadingTitle}>Taking a closer look</Text><Text style={styles.loadingCopy}>Reading the text, then checking current research and recall records.</Text></View>
@@ -186,7 +206,7 @@ export default function ScanScreen() {
     <View style={isDesktop ? styles.desktopColSide : undefined}>
       <View style={[styles.privacyCard, isDesktop && styles.privacyCardDesktop]}>
         <Ionicons name="lock-closed-outline" size={17} color={palette.ink} />
-        <Text style={styles.privacyText}>Your label photo is sent securely for AI processing and stored privately by the service. Your health profile stays on this device and is not sent with the scan.</Text>
+        <Text style={styles.privacyText}>Your label photo is sent securely for AI processing and is not saved by Purity. Your health profile stays on this device and is not sent with the scan.</Text>
       </View>
       <View style={[styles.sourceFootnote, isDesktop && styles.sourceFootnoteDesktop]}><Ionicons name="globe-outline" size={15} color={palette.muted} /><Text style={styles.sourceFootnoteText}>Evidence sources: PubMed research and U.S. FDA food-recall records.</Text></View>
     </View>
