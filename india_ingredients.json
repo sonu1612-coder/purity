@@ -1,0 +1,9 @@
+{
+  "ingredients": [
+    {"name": "potassium bromate", "banned_in_india": true, "banned_countries": ["India"], "risk": 9},
+    {"name": "rhodamine b", "banned_in_india": true, "banned_countries": ["India"], "risk": 10},
+    {"name": "sudan dye", "banned_in_india": true, "banned_countries": ["India"], "risk": 10},
+    {"name": "cyclamate", "banned_in_india": true, "banned_countries": ["India"], "risk": 6},
+    {"name": "lead chromate", "banned_in_india": true, "banned_countries": ["India"], "risk": 10}
+  ]
+}

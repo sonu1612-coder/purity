@@ -795,6 +795,19 @@ def _load_indian_dataset():
 INDIA_DATA = _load_indian_dataset()
 
 
+def _format_indian_banned(item: dict[str, Any]) -> str:
+    explicit = item.get("banned") or item.get("status")
+    if isinstance(explicit, str) and explicit.strip():
+        return explicit.strip()
+    countries = item.get("banned_countries")
+    country_text = ", ".join(str(c).strip() for c in countries if str(c).strip()) if isinstance(countries, list) else ""
+    if item.get("banned_in_india"):
+        return f"BANNED in India ({country_text})." if country_text else "BANNED in India."
+    if country_text:
+        return f"Banned/restricted in: {country_text}."
+    return "Restricted / banned in India (FSSAI dataset)."
+
+
 def _build_indian_entries(data: Any) -> tuple[IngredientKnowledgeEntry, ...]:
     """Convert entries from INDIA_DATA['ingredients'] into IngredientKnowledgeEntry objects."""
     raw_items = data.get("ingredients", []) if isinstance(data, dict) else []
@@ -846,13 +859,27 @@ def _build_indian_entries(data: Any) -> tuple[IngredientKnowledgeEntry, ...]:
                     meaning=str(item.get("meaning") or "Listed in local India ingredients dataset."),
                     safety=str(item.get("safety") or item.get("safe") or "Flagged under Indian food safety guidance."),
                     history=str(item.get("history") or "Loaded from india_ingredients.json."),
-                    banned=str(item.get("banned") or item.get("status") or "Restricted / banned in India (FSSAI dataset)."),
+                    banned=_format_indian_banned(item),
                 )
             )
     return tuple(entries)
 
 
-COMBINED_INGREDIENT_DB: tuple[IngredientKnowledgeEntry, ...] = INGREDIENT_DB + _build_indian_entries(INDIA_DATA)
+def _merge_indian_dataset(
+    base_db: tuple[IngredientKnowledgeEntry, ...],
+    data: Any,
+) -> tuple[IngredientKnowledgeEntry, ...]:
+    """Merge INDIA_DATA entries with INGREDIENT_DB without duplicating existing aliases."""
+    existing_aliases = {alias.lower() for entry in base_db for alias in entry.aliases}
+    extra = tuple(
+        entry
+        for entry in _build_indian_entries(data)
+        if not any(alias.lower() in existing_aliases for alias in entry.aliases)
+    )
+    return base_db + extra
+
+
+COMBINED_INGREDIENT_DB: tuple[IngredientKnowledgeEntry, ...] = _merge_indian_dataset(INGREDIENT_DB, INDIA_DATA)
 
 
 # =============================================================================
