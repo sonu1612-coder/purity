@@ -782,6 +782,79 @@ ALLERGEN_GROUPS: tuple[tuple[str, ...], ...] = (
 )
 
 
+def _load_indian_dataset():
+    """Load India banned list from local file"""
+    path = os.path.join(os.path.dirname(__file__), "india_ingredients.json")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"ingredients": []}
+
+
+INDIA_DATA = _load_indian_dataset()
+
+
+def _build_indian_entries(data: Any) -> tuple[IngredientKnowledgeEntry, ...]:
+    """Convert entries from INDIA_DATA['ingredients'] into IngredientKnowledgeEntry objects."""
+    raw_items = data.get("ingredients", []) if isinstance(data, dict) else []
+    entries: list[IngredientKnowledgeEntry] = []
+    for item in raw_items:
+        if isinstance(item, str):
+            name = item.strip().lower()
+            if not name:
+                continue
+            entries.append(
+                IngredientKnowledgeEntry(
+                    aliases=(name,),
+                    e_number="—",
+                    category="FSSAI / India list",
+                    risk=9,
+                    typical_pct="Restricted / banned in food",
+                    meaning="Listed in local India banned/restricted ingredients dataset.",
+                    safety="Flagged under Indian food safety guidance; verify package compliance.",
+                    history="Loaded from india_ingredients.json.",
+                    banned="Restricted / banned in India (FSSAI dataset).",
+                )
+            )
+        elif isinstance(item, dict):
+            raw_aliases = item.get("aliases") or item.get("n") or []
+            if isinstance(raw_aliases, str):
+                raw_aliases = [raw_aliases]
+            name = str(item.get("name") or "").strip()
+            aliases = tuple(
+                dict.fromkeys(
+                    a.strip().lower()
+                    for a in ([name, *raw_aliases] if name else raw_aliases)
+                    if isinstance(a, str) and a.strip()
+                )
+            )
+            if not aliases:
+                continue
+            risk_val = item.get("risk", 9)
+            try:
+                risk_int = max(0, min(10, int(risk_val)))
+            except (TypeError, ValueError):
+                risk_int = 9
+            entries.append(
+                IngredientKnowledgeEntry(
+                    aliases=aliases,
+                    e_number=str(item.get("e_number") or item.get("e") or "—"),
+                    category=str(item.get("category") or item.get("cat") or "FSSAI / India list"),
+                    risk=risk_int,
+                    typical_pct=str(item.get("typical_pct") or item.get("pct") or "Restricted / regulated"),
+                    meaning=str(item.get("meaning") or "Listed in local India ingredients dataset."),
+                    safety=str(item.get("safety") or item.get("safe") or "Flagged under Indian food safety guidance."),
+                    history=str(item.get("history") or "Loaded from india_ingredients.json."),
+                    banned=str(item.get("banned") or item.get("status") or "Restricted / banned in India (FSSAI dataset)."),
+                )
+            )
+    return tuple(entries)
+
+
+COMBINED_INGREDIENT_DB: tuple[IngredientKnowledgeEntry, ...] = INGREDIENT_DB + _build_indian_entries(INDIA_DATA)
+
+
 # =============================================================================
 # 3. ML FUZZY MATCHING & RISK SCORING ALGORITHM
 # =============================================================================
@@ -904,7 +977,7 @@ def analyze_ingredients_text(
     matched_by_entry: dict[IngredientKnowledgeEntry, AnalyzedIngredient] = {}
 
     # 1. Exact/substring alias scan across full normalized text + printed % extraction
-    for entry in INGREDIENT_DB:
+    for entry in COMBINED_INGREDIENT_DB:
         for alias in entry.aliases:
             idx = normalized_full.find(alias)
             if idx != -1:
@@ -966,7 +1039,7 @@ def analyze_ingredients_text(
         best_alias = ""
         best_sim = 0.0
 
-        for entry in INGREDIENT_DB:
+        for entry in COMBINED_INGREDIENT_DB:
             if entry in matched_by_entry:
                 continue
             for alias in entry.aliases:
