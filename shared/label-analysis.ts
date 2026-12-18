@@ -31,6 +31,11 @@ export interface ScanResult {
     pubmed: "available" | "unavailable";
     fda: "available" | "unavailable";
   };
+  healthScore?: {
+    score: number;
+    scaleLabel: string;
+    summary: string;
+  };
   scannedAt: string;
 }
 

@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ActivityIndicator, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { AppFrame, Brand, PageHeader, palette, PrimaryButton, SectionHeading, Surface, useResponsiveLayout } from "@/components/labelens-ui";
+import { WebCameraCapture, type CapturedWebPhoto } from "@/components/web-camera-capture";
 import { useLabelens } from "@/lib/labelens-state";
 import { assessProfile, type EvidenceSignal, type ScanResult, type SourceRecord } from "@/shared/label-analysis";
 import { trpc } from "@/lib/trpc";
@@ -48,6 +49,7 @@ export default function ScanScreen() {
   const { isDesktop, isCompact, showDesktopNav } = useResponsiveLayout();
   const historyId = Array.isArray(params.historyId) ? params.historyId[0] : params.historyId;
   const [photo, setPhoto] = useState<SelectedPhoto | null>(null);
+  const [cameraActive, setCameraActive] = useState(false);
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const scan = trpc.label.scan.useMutation({
@@ -59,6 +61,13 @@ export default function ScanScreen() {
 
   async function selectPhoto(source: "camera" | "library") {
     setErrorMessage("");
+    if (source === "camera" && Platform.OS === "web") {
+      setScanResult(null);
+      setPhoto(null);
+      router.setParams({ historyId: undefined });
+      setCameraActive(true);
+      return;
+    }
     if (source === "camera" && Platform.OS !== "web") {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
       if (!permission.granted) { setErrorMessage("Camera access is needed to photograph a label. You can also choose a saved photo."); return; }
@@ -74,6 +83,7 @@ export default function ScanScreen() {
       const asset = picked.assets[0];
       if (!asset.base64) { setErrorMessage("That photo could not be prepared. Please choose another image."); return; }
       if (asset.base64.length > 5_500_000) { setErrorMessage("This image is too large to scan. Try a closer crop or a lower-resolution photo."); return; }
+      setCameraActive(false);
       setPhoto({ uri: asset.uri, base64: asset.base64, mimeType: normalizeMime(asset.mimeType, asset.uri) });
       setScanResult(null);
       router.setParams({ historyId: undefined });
@@ -83,7 +93,24 @@ export default function ScanScreen() {
     }
   }
 
+  const handleWebCapture = useCallback((captured: CapturedWebPhoto) => {
+    setPhoto(captured);
+    setCameraActive(false);
+    setScanResult(null);
+    setErrorMessage("");
+    router.setParams({ historyId: undefined });
+  }, [router]);
+
+  const handleWebCameraCancel = useCallback(() => {
+    setCameraActive(false);
+  }, []);
+
+  const handleWebCameraError = useCallback((message: string) => {
+    setErrorMessage(message);
+  }, []);
+
   function startFresh() {
+    setCameraActive(false);
     setPhoto(null); setScanResult(null); setErrorMessage("");
     router.setParams({ historyId: undefined });
   }
@@ -105,7 +132,15 @@ export default function ScanScreen() {
 
   const captureOrPhotoColumn = (
     <View style={isDesktop ? styles.desktopColMain : undefined}>
-      {photo ? (
+      {cameraActive && Platform.OS === "web" ? (
+        <View style={[styles.webCameraWrap, isDesktop && styles.noHorizontalMargin]}>
+          <WebCameraCapture
+            onCapture={handleWebCapture}
+            onCancel={handleWebCameraCancel}
+            onError={handleWebCameraError}
+          />
+        </View>
+      ) : photo ? (
         <View style={[styles.photoBox, isDesktop && styles.noHorizontalMargin]}>
           <Image source={{ uri: photo.uri }} style={styles.photo} resizeMode="cover" />
           <Pressable onPress={startFresh} style={styles.changePhoto}><Ionicons name="close" size={16} color={palette.white} /><Text style={styles.changePhotoText}>Change photo</Text></Pressable>
@@ -279,6 +314,7 @@ const styles = StyleSheet.create({
   captureActions: { flexDirection: "row", gap: 9, width: "100%", marginTop: 20 },
   captureActionsCompact: { flexDirection: "column" },
   captureActionsDesktop: { maxWidth: 420 },
+  webCameraWrap: { marginHorizontal: 18 },
   captureAction: { minHeight: 48, borderRadius: 14, backgroundColor: palette.ink, paddingHorizontal: 12, flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },
   captureActionText: { color: palette.white, fontSize: 12, fontWeight: "800" },
   captureActionSecondary: { minHeight: 48, borderRadius: 14, backgroundColor: palette.pale, paddingHorizontal: 11, flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },

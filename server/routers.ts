@@ -5,11 +5,16 @@ import {
 } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { scanPackageLabel } from "./label-enrichment";
+import { analyzeIngredientTextLabel, scanPackageLabel } from "./label-enrichment";
 
 const labelImageInput = z.object({
   imageBase64: z.string().min(1).max(5_600_000),
   mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+});
+
+const labelTextInput = z.object({
+  ingredientsText: z.string().min(1).max(8000),
+  productName: z.string().max(140).optional(),
 });
 
 export const appRouter = router({
@@ -31,6 +36,9 @@ export const appRouter = router({
   label: router({
     scan: publicProcedure.input(labelImageInput).mutation(({ ctx, input }) =>
       scanPackageLabel(input, ctx.req.ip ?? "unknown"),
+    ),
+    analyzeText: publicProcedure.input(labelTextInput).mutation(({ ctx, input }) =>
+      analyzeIngredientTextLabel(input, ctx.req.ip ?? "unknown"),
     ),
   }),
 });

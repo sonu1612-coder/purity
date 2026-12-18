@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { invokeLLM } from "./_core/llm";
 import { storageGetSignedUrl, storagePut } from "./storage";
 import { parseLabelResponse, type ScanResult, type SourceRecord } from "../shared/label-analysis";
+import { analyzeIngredientsText, enrichScanWithML, reportToScanResult } from "../shared/ingredient-ml-analyzer";
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -170,13 +171,43 @@ export async function scanPackageLabel(input: ScanImageInput, ip: string): Promi
   if (researchResult.status === "fulfilled") sources.push(...researchResult.value);
   if (recallResult.status === "fulfilled") sources.push(...recallResult.value);
 
+  const enriched = enrichScanWithML(parsed);
+
   return {
-    ...parsed,
+    ...enriched,
     sources,
     sourceStatus: {
       pubmed: researchResult.status === "fulfilled" ? "available" : "unavailable",
       fda: recallResult.status === "fulfilled" ? "available" : "unavailable",
     },
     scannedAt: new Date().toISOString(),
+  };
+}
+
+export async function analyzeIngredientTextLabel(
+  input: { ingredientsText: string; productName?: string },
+  ip: string,
+): Promise<ScanResult> {
+  enforceRateLimit(ip);
+  const report = analyzeIngredientsText(input.ingredientsText, input.productName);
+  const baseResult = reportToScanResult(report);
+
+  const ingredientNames = baseResult.ingredients.map((ingredient) => ingredient.name);
+  const [researchResult, recallResult] = await Promise.allSettled([
+    searchPubMed(ingredientNames),
+    searchFoodRecalls(baseResult.productName),
+  ]);
+
+  const liveSources: SourceRecord[] = [];
+  if (researchResult.status === "fulfilled") liveSources.push(...researchResult.value);
+  if (recallResult.status === "fulfilled") liveSources.push(...recallResult.value);
+
+  return {
+    ...baseResult,
+    sources: [...liveSources, ...baseResult.sources],
+    sourceStatus: {
+      pubmed: researchResult.status === "fulfilled" ? "available" : "unavailable",
+      fda: recallResult.status === "fulfilled" ? "available" : "unavailable",
+    },
   };
 }
