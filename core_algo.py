@@ -14,21 +14,67 @@ from __future__ import annotations
 
 import argparse
 import base64
+import json
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
-import json
 import math
-import os
-from pathlib import Path
 import re
-from typing import Any, Callable, Iterable, Optional
+from pathlib import Path
 import urllib.error
 import urllib.parse
 import urllib.request
+from typing import Any, Callable, Iterable, Optional
 
 
 # =============================================================================
 # 1. DATA MODELS
+# =============================================================================
+
+# Indian ingredient banned dataset (loaded from local JSON for offline mode)
+def _load_indian_dataset(path: str = "india_ingredients.json") -> dict:
+    """Load India banned ingredient list from local JSON file for offline mode."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"ingredients": []}
+    except json.JSONDecodeError as e:
+        print(f"Warning: Invalid JSON in {path}: {e}")
+        return {"ingredients": []}
+
+# Load at module level so it's available throughout
+INDIA_INGREDIENT_DATA = _load_indian_dataset()
+
+
+def _lookup_ingredient_in_databases(name: str) -> Optional[IngredientKnowledgeEntry]:
+    """Check main INGREDIENT_DB first, then Indian dataset for offline capability."""
+    import copy
+
+    # Check main INGREDIENT_DB (existing logic)
+    for entry in INGREDIENT_DB:
+        if any(alias.lower() in name.lower() for alias in entry.aliases):
+            return entry
+
+    # Check Indian dataset (offline fallback)
+    for item in INDIA_INGREDIENT_DATA.get("ingredients", []):
+        if item["name"].lower() in name.lower():
+            # Convert to IngredientKnowledgeEntry format
+            return IngredientKnowledgeEntry(
+                aliases=tuple([item["name"]] if not item.get("aliases") else item.get("aliases", [item["name"]])),
+                e_number=item.get("e_number", "—"),
+                category=item.get("category", "Unclassified"),
+                risk=item.get("risk", 5),
+                typical_pct=item.get("typical_pct", "Unknown in local database"),
+                meaning=item.get("meaning", "No local entry - verify with FSSAI guidelines."),
+                safety=item.get("safety", "Verify with FSSAI guidelines or local regulatory body."),
+                history=item.get("history", "No local history entry available."),
+                banned=item.get("banned_in_india", "Check local regulatory guidance."),
+            )
+
+    return None
+
+
 # =============================================================================
 
 MAX_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB
@@ -1100,6 +1146,31 @@ def analyze_ingredients_text(
                 similarity=round(best_sim, 2),
                 evidence_signal=_to_evidence_signal(best_entry.risk),
                 confidence=_to_confidence(best_sim),
+            )
+            continue
+
+        # Fallback: Check India dataset for ingredients not in main DB (offline mode)
+        india_match = _lookup_ingredient_in_databases(clean_part)
+        if india_match is not None:
+            tier, badge = get_risk_tier(india_match.risk)
+            matched_by_entry[india_match] = AnalyzedIngredient(
+                id=f"{india_match.e_number}-{india_match.name}",
+                name=_capitalize(clean_part),
+                matched_alias=india_match.name,
+                e_number=india_match.e_number,
+                category=india_match.category,
+                risk=india_match.risk,
+                tier=tier,
+                badge_text=badge,
+                label_pct=None,
+                typical_pct=india_match.typical_pct,
+                meaning=india_match.meaning,
+                safety=india_match.safety,
+                history=india_match.history,
+                banned=india_match.banned,
+                similarity=1.0,
+                evidence_signal=_to_evidence_signal(india_match.risk),
+                confidence="medium",
             )
             continue
 

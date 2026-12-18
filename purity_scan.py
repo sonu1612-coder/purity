@@ -11,6 +11,23 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
+# Offline OCR support: Tesseract preferred, Gemini as fallback
+HAS_TESSERACT = False
+HAS_GEMINI = False
+
+try:
+    import pytesseract
+    from PIL import Image
+    HAS_TESSERACT = True
+except ImportError:
+    pass
+
+try:
+    import openai
+    HAS_GEMINI = True
+except ImportError:
+    pass
+
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 MAX_SCANS_PER_HOUR = 8
 _rate_limits: dict[str, tuple[int, float]] = {}
@@ -79,44 +96,89 @@ def _normalize_result(raw: Any) -> dict[str, Any]:
 
 
 def _call_vision(image_data: bytes, mime: str) -> dict[str, Any]:
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError("AI service is not configured. Add OPENAI_API_KEY in the Vercel project environment variables.")
-    base_url = (os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
-    if not base_url.endswith("/v1"):
-        base_url += "/v1"
-    model = os.getenv("PURITY_VISION_MODEL", "gpt-4o-mini")
-    data_uri = f"data:{mime};base64,{base64.b64encode(image_data).decode('ascii')}"
-    payload = {
-        "model": model,
-        "max_tokens": 2200,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": "Read packaged-food labels carefully. Return only one JSON object with keys productName, ingredients, allergenStatements, unreadableNotes, overallConfidence. ingredients must be an array of objects with name, purpose, context, evidenceSignal, confidence. evidenceSignal must be mixed, emerging, limited, or no-specific-signal; confidence must be low, medium, or high. Transcribe only ingredients you can read; never guess. Explain cautiously, identify uncertainty, and do not claim a product is safe or harmful or give medical advice."},
-            {"role": "user", "content": [
-                {"type": "text", "text": "Read this packaged-product label. Transcribe the ingredients panel and explicit Contains/May contain allergen warnings. Return the requested JSON only."},
-                {"type": "image_url", "image_url": {"url": data_uri, "detail": "high"}},
-            ]},
-        ],
-    }
-    request = urllib.request.Request(f"{base_url}/chat/completions", data=json.dumps(payload).encode(), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            response_body = json.loads(response.read())
-    except urllib.error.HTTPError as exc:
-        # Never log the upstream response body: it may contain user or provider data.
-        print(f"Vision provider returned HTTP {exc.code}")
-        raise RuntimeError("The vision service could not read this label. Check the AI provider key/model configuration and try again.") from exc
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        raise RuntimeError("The vision service is temporarily unavailable. Please try again later.") from exc
-    message = response_body.get("choices", [{}])[0].get("message", {}).get("content", "")
-    if not isinstance(message, str) or not message.strip():
-        raise RuntimeError("The label reader returned an empty response. Please try again.")
-    cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", message.strip(), flags=re.IGNORECASE)
-    try:
-        return _normalize_result(json.loads(cleaned))
-    except (json.JSONDecodeError, ValueError) as exc:
-        raise RuntimeError("The label reader returned an unreadable result. Please try a sharper photo.") from exc
+    """Try Tesseract OCR first (offline, no API key needed), then Gemini fallback."""
+    
+    # Step 1: Try Tesseract OCR (offline, no API key needed)
+    if HAS_TESSERACT:
+        try:
+            import io
+            from PIL import Image  # type: ignore
+            
+            img = Image.open(io.BytesIO(image_data))
+            raw_ocr = pytesseract.image_to_string(img)
+            cleaned = re.sub(r"\s+", " ", raw_ocr).strip()
+            
+            # Extract ingredients text from OCR output
+            m = re.search(r"ingredients?\s*[:\-]?\s*(.+)", cleaned, flags=re.IGNORECASE)
+            ingredients_text = m.group(1) if m else cleaned
+            
+            # Build result in expected format
+            result = {
+                "productName": "Scanned product",
+                "ingredientsText": ingredients_text,
+                "allergenStatements": [],
+                "unreadableNotes": [] if ingredients_text else ["No text detected by OCR."],
+                "overallConfidence": "medium" if ingredients_text else "low",
+            }
+            
+            # If we got reasonable ingredient text, return success
+            if ingredients_text and len(ingredients_text) > 2:
+                return result
+            # Otherwise fall through to Gemini for better quality
+        except Exception:
+            pass  # Fall through to Gemini if Tesseract fails
+    
+    # Step 2: Gemini fallback (requires OPENAI_API_KEY)
+    if HAS_GEMINI:
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY not set and Tesseract not available. Install pytesseract for offline mode, or set OPENAI_API_KEY for Gemini vision.")
+        
+        base_url = (os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        if not base_url.endswith("/v1"):
+            base_url += "/v1"
+        model = os.getenv("PURITY_VISION_MODEL", "gpt-4o-mini")
+        b64 = base64.b64encode(image_data).decode("ascii")
+        prompt = (
+            "Read this packaged-food label carefully. Return ONLY one JSON object with keys: "
+            "productName (string), ingredientsText (string, comma-separated ingredients), "
+            "allergenStatements (list of strings), unreadableNotes (list of strings), "
+            "overallConfidence ('low'|'medium'|'high')."
+        )
+        payload = json.dumps(
+            {
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt},
+                            {"inline_data": {"mime_type": mime, "data": b64}},
+                        ]
+                    }
+                ]
+            }
+        ).encode("utf-8")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        text = (
+            data.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [{}])[0]
+            .get("text", "")
+        )
+        cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text, flags=re.IGNORECASE).strip()
+        start, end = cleaned.find("{"), cleaned.rfind("}")
+        if start >= 0 and end > start:
+            return json.loads(cleaned[start : end + 1])
+        raise RuntimeError("The label reader returned an unreadable result.")
+    
+    # Step 3: No backend available
+    raise RuntimeError(
+        "No vision backend available. "
+        "Install pytesseract for offline OCR: `pip install pytesseract pillow`, "
+        "or set OPENAI_API_KEY for Gemini vision."
+    )
 
 
 def _pubmed(ingredients: list[str]) -> list[dict[str, Any]]:

@@ -4,6 +4,23 @@
     {"name": "rhodamine b", "banned_in_india": true, "banned_countries": ["India"], "risk": 10},
     {"name": "sudan dye", "banned_in_india": true, "banned_countries": ["India"], "risk": 10},
     {"name": "cyclamate", "banned_in_india": true, "banned_countries": ["India"], "risk": 6},
-    {"name": "lead chromate", "banned_in_india": true, "banned_countries": ["India"], "risk": 10}
+    {"name": "lead chromate", "banned_in_india": true, "banned_countries": ["India"], "risk": 10},
+    {"name": "trans fat (partially hydrogenated oil)", "banned_in_india": true, "banned_countries": ["India"], "risk": 10, "note": "Max 2% since 2022 FSSAI regulations"},
+    {"name": "azodicarbonamide", "banned_in_india": true, "banned_countries": ["India"], "risk": 8, "note": "Used as dough improver, banned in India"},
+    {"name": "calcium carbide", "banned_in_india": true, "banned_countries": ["India"], "risk": 10, "note": "Illegal fruit ripening agent"},
+    {"name": "brilliant blue e133", "banned_in_india": false, "banned_countries": [], "risk": 4, "note": "Allowed in India with limits"},
+    {"name": "titanium dioxide e171", "banned_in_india": false, "banned_countries": [], "risk": 8, "note": "Under review, EU banned, India still allows"},
+    {"name": "sodium nitrite", "banned_in_india": false, "banned_countries": [], "risk": 8, "note": "Limited to 150mg/kg in processed meats per FSSAI"},
+    {"name": "propyl paraben", "banned_in_india": false, "banned_countries": [], "risk": 5, "note": "Preservative, restricted in EU, allowed India with limits"},
+    {"name": "butylated hydroxyanisole bha", "banned_in_india": false, "banned_countries": [], "risk": 7, "note": "Antioxidant, restricted in EU/Japan, allowed India with limits"},
+    {"name": "butylated hydroxytoluene bht", "banned_in_india": false, "banned_countries": [], "risk": 6, "note": "Antioxidant, restricted in EU/Japan, allowed India with limits"},
+    {"name": "propylene glycol", "banned_in_india": false, "banned_countries": [], "risk": 4, "note": "Humectant, banned in cat food, allowed human food India"},
+    {"name": "sodium benzoate", "banned_in_india": false, "banned_countries": [], "risk": 5, "note": "Preservative, allowed India with strict limits"},
+    {"name": " benzoic acid", "banned_in_india": false, "banned_countries": [], "risk": 3, "note": "Preservative, allowed India with limits"},
+    {"name": "sorbic acid", "banned_in_india": false, "banned_countries": [], "risk": 2, "note": "Preservative, one of safer options, allowed India"},
+    {"name": "carrageenan", "banned_in_india": false, "banned_countries": [], "risk": 5, "note": "Thickener, banned in EU infant formula, allowed elsewhere"},
+    {"name": "potassium sorbate", "banned_in_india": false, "banned_countries": [], "risk": 2, "note": "Preservative, one of safer options, allowed India"},
+    {"name": "sodium nitrite (processed meat)", "banned_in_india": false, "banned_countries": [], "risk": 8, "note": "Limited to 150mg/kg in processed meats per FSSAI 2022"},
+    {"name": "trans fat industrial", "banned_in_india": true, "banned_countries": ["India"], "risk": 10, "note": "Partially hydrogenated oils completely banned in India 2022"}
   ]
 }
