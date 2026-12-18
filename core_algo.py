@@ -828,19 +828,6 @@ ALLERGEN_GROUPS: tuple[tuple[str, ...], ...] = (
 )
 
 
-def _load_indian_dataset():
-    """Load India banned list from local file"""
-    path = os.path.join(os.path.dirname(__file__), "india_ingredients.json")
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return {"ingredients": []}
-
-
-INDIA_DATA = _load_indian_dataset()
-
-
 def _format_indian_banned(item: dict[str, Any]) -> str:
     explicit = item.get("banned") or item.get("status")
     if isinstance(explicit, str) and explicit.strip():
@@ -925,7 +912,7 @@ def _merge_indian_dataset(
     return base_db + extra
 
 
-COMBINED_INGREDIENT_DB: tuple[IngredientKnowledgeEntry, ...] = _merge_indian_dataset(INGREDIENT_DB, INDIA_DATA)
+COMBINED_INGREDIENT_DB: tuple[IngredientKnowledgeEntry, ...] = _merge_indian_dataset(INGREDIENT_DB, INDIA_INGREDIENT_DATA)
 
 
 # =============================================================================

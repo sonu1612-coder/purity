@@ -1,7 +1,7 @@
 """Reusable Python services for label scans. Uploaded images are never persisted."""
 from __future__ import annotations
 
-import base64
+import io
 import json
 import os
 import re
@@ -11,20 +11,13 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-# Offline OCR support: Tesseract preferred, Gemini as fallback
+# Offline OCR support: Tesseract is the ONLY backend - no API key needed
 HAS_TESSERACT = False
-HAS_GEMINI = False
 
 try:
     import pytesseract
-    from PIL import Image
+    from PIL import Image, ImageEnhance, ImageFilter
     HAS_TESSERACT = True
-except ImportError:
-    pass
-
-try:
-    import openai
-    HAS_GEMINI = True
 except ImportError:
     pass
 
@@ -96,89 +89,89 @@ def _normalize_result(raw: Any) -> dict[str, Any]:
 
 
 def _call_vision(image_data: bytes, mime: str) -> dict[str, Any]:
-    """Try Tesseract OCR first (offline, no API key needed), then Gemini fallback."""
+    """Offline OCR using Tesseract only - NO API KEY NEEDED."""
     
-    # Step 1: Try Tesseract OCR (offline, no API key needed)
-    if HAS_TESSERACT:
-        try:
-            import io
-            from PIL import Image  # type: ignore
-            
-            img = Image.open(io.BytesIO(image_data))
-            raw_ocr = pytesseract.image_to_string(img)
-            cleaned = re.sub(r"\s+", " ", raw_ocr).strip()
-            
-            # Extract ingredients text from OCR output
-            m = re.search(r"ingredients?\s*[:\-]?\s*(.+)", cleaned, flags=re.IGNORECASE)
-            ingredients_text = m.group(1) if m else cleaned
-            
-            # Build result in expected format
-            result = {
-                "productName": "Scanned product",
-                "ingredientsText": ingredients_text,
-                "allergenStatements": [],
-                "unreadableNotes": [] if ingredients_text else ["No text detected by OCR."],
-                "overallConfidence": "medium" if ingredients_text else "low",
-            }
-            
-            # If we got reasonable ingredient text, return success
-            if ingredients_text and len(ingredients_text) > 2:
-                return result
-            # Otherwise fall through to Gemini for better quality
-        except Exception:
-            pass  # Fall through to Gemini if Tesseract fails
+    if not HAS_TESSERACT:
+        raise RuntimeError(
+            "Tesseract OCR not available. "
+            "Install pytesseract and Pillow for offline mode: "
+            "`pip install pytesseract pillow`, and install Tesseract binary: "
+            "https://github.com/tesseract-ocr/tesseract"
+        )
     
-    # Step 2: Gemini fallback (requires OPENAI_API_KEY)
-    if HAS_GEMINI:
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            raise RuntimeError("OPENAI_API_KEY not set and Tesseract not available. Install pytesseract for offline mode, or set OPENAI_API_KEY for Gemini vision.")
+    try:
+        import io
         
-        base_url = (os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
-        if not base_url.endswith("/v1"):
-            base_url += "/v1"
-        model = os.getenv("PURITY_VISION_MODEL", "gpt-4o-mini")
-        b64 = base64.b64encode(image_data).decode("ascii")
-        prompt = (
-            "Read this packaged-food label carefully. Return ONLY one JSON object with keys: "
-            "productName (string), ingredientsText (string, comma-separated ingredients), "
-            "allergenStatements (list of strings), unreadableNotes (list of strings), "
-            "overallConfidence ('low'|'medium'|'high')."
-        )
-        payload = json.dumps(
-            {
-                "contents": [
-                    {
-                        "parts": [
-                            {"text": prompt},
-                            {"inline_data": {"mime_type": mime, "data": b64}},
-                        ]
-                    }
-                ]
-            }
-        ).encode("utf-8")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text = (
-            data.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "")
-        )
-        cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text, flags=re.IGNORECASE).strip()
-        start, end = cleaned.find("{"), cleaned.rfind("}")
-        if start >= 0 and end > start:
-            return json.loads(cleaned[start : end + 1])
-        raise RuntimeError("The label reader returned an unreadable result.")
-    
-    # Step 3: No backend available
-    raise RuntimeError(
-        "No vision backend available. "
-        "Install pytesseract for offline OCR: `pip install pytesseract pillow`, "
-        "or set OPENAI_API_KEY for Gemini vision."
-    )
+        # Open image and preprocess for better OCR on WhatsApp images
+        img = Image.open(io.BytesIO(image_data))
+        
+        # Convert to RGB if needed
+        if img.mode != 'RGB':
+            img = img.convert('RGB')
+        
+        # Preprocessing steps to improve OCR on low-quality WhatsApp images
+        # 1. Resize if too small (scale up for better text recognition)
+        width, height = img.size
+        if width < 800:
+            scale = 800 / width
+            img = img.resize((int(width * scale), int(height * scale)), Image.LANCZOS)
+        
+        # 2. Enhance contrast
+        enhancer = ImageEnhance.Contrast(img)
+        img = enhancer.enhance(1.5)
+        
+        # 3. Enhance sharpness
+        enhancer = ImageEnhance.Sharpness(img)
+        img = enhancer.enhance(2.0)
+        
+        # 4. Convert to grayscale for better text detection
+        img = img.convert('L')
+        
+        # 5. Try multiple OCR configurations for better results
+        ocr_configs = [
+            '--psm 6',  # Assume a single uniform block of text
+            '--psm 11',  # Sparse text
+            '--psm 3',   # Fully automatic page segmentation
+        ]
+        
+        best_text = ""
+        best_confidence = 0
+        
+        for config in ocr_configs:
+            try:
+                raw_ocr = pytesseract.image_to_string(img, config=config)
+                text = re.sub(r"\s+", " ", raw_ocr).strip()
+                if len(text) > len(best_text):
+                    best_text = text
+            except Exception:
+                continue
+        
+        cleaned = re.sub(r"\s+", " ", best_text).strip()
+        
+        # Try to extract ingredients text specifically
+        ingredients_text = cleaned
+        m = re.search(r"ingredients?\s*[:\-]?\s*(.+)", cleaned, flags=re.IGNORECASE | re.DOTALL)
+        if m:
+            ingredients_text = m.group(1).strip()
+            # Limit to reasonable length
+            if len(ingredients_text) > 2000:
+                ingredients_text = ingredients_text[:2000]
+        
+        # Build result in expected format
+        has_text = bool(ingredients_text) and len(ingredients_text) > 5
+        
+        result = {
+            "productName": "Scanned product",
+            "ingredientsText": ingredients_text,
+            "allergenStatements": [],
+            "unreadableNotes": [] if has_text else ["No readable text detected. Please upload a clearer photo of the ingredients panel."],
+            "overallConfidence": "high" if has_text and len(ingredients_text) > 20 else ("medium" if has_text else "low"),
+        }
+        
+        return result
+        
+    except Exception as e:
+        raise RuntimeError(f"OCR failed to read the image: {str(e)}. Please upload a clearer photo of the ingredients panel.")
 
 
 def _pubmed(ingredients: list[str]) -> list[dict[str, Any]]:

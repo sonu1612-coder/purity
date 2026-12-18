@@ -31,7 +31,8 @@ def client_ip(request: Request) -> str:
     return forwarded or (request.client.host if request.client else "unknown")
 
 
-def analyze_image(image: bytes, mime_type: str, ip: str) -> dict[str, Any]:
+def analyze_image(image: bytes, mime_type: str, ip: str, fetch_live_sources: bool = False) -> dict[str, Any]:
+    """Analyze image offline by default. Live sources (PubMed/FDA) are optional."""
     if not _rate_limit(ip):
         raise ValueError("Scan limit reached for now. Please try again later.")
     if not image or len(image) > MAX_IMAGE_BYTES:
@@ -40,17 +41,23 @@ def analyze_image(image: bytes, mime_type: str, ip: str) -> dict[str, Any]:
         raise ValueError("The selected file is not a valid JPEG, PNG, or WebP image.")
     parsed = _call_vision(image, mime_type)
     sources: list[dict[str, Any]] = []
-    source_status = {"pubmed": "available", "fda": "available"}
-    try:
-        sources.extend(_pubmed([item["name"] for item in parsed["ingredients"]]))
-    except Exception as exc:
-        source_status["pubmed"] = "unavailable"
-        print(f"PubMed lookup failed: {type(exc).__name__}")
-    try:
-        sources.extend(_recalls(parsed["productName"]))
-    except Exception as exc:
-        source_status["fda"] = "unavailable"
-        print(f"FDA lookup failed: {type(exc).__name__}")
+    source_status = {"pubmed": "unavailable", "fda": "unavailable"}
+    
+    # Live sources are optional - only fetch if explicitly enabled
+    if fetch_live_sources:
+        try:
+            sources.extend(_pubmed([item["name"] for item in parsed["ingredients"]]))
+            source_status["pubmed"] = "available"
+        except Exception as exc:
+            source_status["pubmed"] = "unavailable"
+            print(f"PubMed lookup failed: {type(exc).__name__}")
+        try:
+            sources.extend(_recalls(parsed["productName"]))
+            source_status["fda"] = "available"
+        except Exception as exc:
+            source_status["fda"] = "unavailable"
+            print(f"FDA lookup failed: {type(exc).__name__}")
+    
     return {
         **parsed,
         "sources": sources,
@@ -95,15 +102,14 @@ async def scan_form(request: Request, photo: UploadFile = File(...)) -> HTMLResp
     if mime not in {"image/jpeg", "image/png", "image/webp"}:
         ext = (photo.filename or "").lower().rsplit(".", 1)[-1]
         mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}.get(ext, "")
+    fetch_live = request.form.get("fetch_live_sources", "false").lower() == "true"
     try:
-        result = analyze_image(data, mime, client_ip(request))
+        result = analyze_image(data, mime, client_ip(request), fetch_live_sources=fetch_live)
         return render(request, "scan.html", title="Your label results", result=result)
     except ValueError as exc:
         return render(request, "scan.html", title="Scan a label", error=str(exc))
     except RuntimeError as exc:
         message = str(exc)
-        if "not configured" in message.lower():
-            message = "AI scanning is not configured yet. The site owner needs to add OPENAI_API_KEY in Vercel's server-side environment variables."
         return render(request, "scan.html", title="Scan a label", error=message)
     except Exception as exc:
         print(f"Scan failed: {type(exc).__name__}")
@@ -128,19 +134,25 @@ def api_health() -> dict[str, Any]:
     return {"ok": True, "runtime": "python", "app": "Purity"}
 
 
+class JsonScanRequestExtended(BaseModel):
+    imageBase64: str = Field(min_length=1, max_length=5_600_000)
+    mimeType: str = Field(pattern=r"^image/(jpeg|png|webp)$")
+    fetch_live_sources: bool = False
+
+
 @app.post("/api/scan")
-def api_scan(payload: JsonScanRequest, request: Request) -> JSONResponse:
+def api_scan(payload: JsonScanRequestExtended, request: Request) -> JSONResponse:
     try:
         image = base64.b64decode(payload.imageBase64, validate=True)
     except (ValueError, binascii.Error):
         return json_error(400, "The image data is invalid.")
     try:
-        return JSONResponse(content=analyze_image(image, payload.mimeType, client_ip(request)))
+        return JSONResponse(content=analyze_image(image, payload.mimeType, client_ip(request), fetch_live_sources=payload.fetch_live_sources))
     except ValueError as exc:
         return json_error(429 if "limit" in str(exc).lower() else 400, str(exc))
     except RuntimeError as exc:
         message = str(exc)
-        return json_error(503 if "not configured" in message.lower() else 502, message)
+        return json_error(502, message)
     except Exception as exc:
         print(f"API scan failed: {type(exc).__name__}")
         return json_error(500, "The scan service had a problem. Please try again later.")
