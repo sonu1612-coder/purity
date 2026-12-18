@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">SAVED ON THIS DEVICE</p><h1>Your scan history.</h1><p class="lead">Saved label text stays in this browser. Purity does not keep your label photos.</p></header>
+<div class="history-tools"><span class="muted">Only this browser’s local storage is used.</span><button class="danger-button" id="clear-history" type="button">Clear history</button></div>
+<div id="history-list" class="recent-list"></div>
+<section class="panel" id="history-detail" aria-live="polite"></section>
+{% endblock %}

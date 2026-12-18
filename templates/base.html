@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ec">
+  <title>{{ title or "Purity" }} · Purity</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Purity home"><span class="brand-mark" aria-hidden="true">⌁</span><span>Purity</span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-link {% if active == 'home.html' %}active{% endif %}" href="/">Today</a>
+        <a class="nav-link {% if active == 'scan.html' %}active{% endif %}" href="/scan">Scan</a>
+        <a class="nav-link {% if active == 'history.html' %}active{% endif %}" href="/history">History</a>
+        <a class="nav-link {% if active == 'profile.html' %}active{% endif %}" href="/profile">Profile</a>
+      </nav>
+      <span class="privacy-chip"><span class="lock-icon">◆</span> PRIVATE CHECK</span>
+    </header>
+    <main class="page-wrap">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="page-footer">A careful label-reading companion · Information, not medical advice</footer>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="{% if active == 'home.html' %}active{% endif %}" href="/"><span>⌂</span>Today</a>
+    <a class="{% if active == 'scan.html' %}active{% endif %}" href="/scan"><span>◉</span>Scan</a>
+    <a class="{% if active == 'history.html' %}active{% endif %}" href="/history"><span>◷</span>History</a>
+    <a class="{% if active == 'profile.html' %}active{% endif %}" href="/profile"><span>◎</span>Profile</a>
+  </nav>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

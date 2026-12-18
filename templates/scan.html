@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-heading"><p class="eyebrow">LABEL SCANNER</p><h1>{% if result %}Your label, decoded.{% else %}Let’s read the label.{% endif %}</h1><p class="lead">Keep the ingredients panel clear and in focus. We’ll transcribe what we can read and call out uncertainty.</p></header>
+{% if error %}<div class="alert alert-error" role="alert"><strong>We couldn’t finish that scan.</strong><span>{{ error }}</span></div>{% endif %}
+{% if not result %}
+<section class="scan-layout">
+  <div class="panel scan-panel">
+    <form method="post" action="/scan" enctype="multipart/form-data" id="scan-form">
+      <label class="upload-area" for="photo"><span class="upload-icon">＋</span><strong>Choose a label photo</strong><span>JPEG, PNG or WebP · up to 4 MB</span><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <div id="photo-preview" class="photo-preview hidden"><img id="preview-image" alt="Selected package label"><button id="change-photo" type="button" class="change-photo">Change photo</button></div>
+      <button class="button button-primary full-width" type="submit" id="submit-scan">Analyze ingredients <span aria-hidden="true">⌕</span></button>
+    </form>
+    <div class="privacy-note"><span class="lock-icon">◆</span><p>Your photo is sent securely to the configured AI service for processing. Purity does not save the photo or send your profile details.</p></div>
+  </div>
+  <aside class="guide-panel"><p class="eyebrow">FOR A BETTER READ</p><h2>Get the small print in focus.</h2><ol><li>Lay the package flat in even light.</li><li>Include the full ingredients list.</li><li>Capture any “Contains” or “May contain” statement.</li></ol><div class="caveat"><strong>Important</strong><p>Ingredient explanations are informational, not a safety determination or medical advice.</p></div></aside>
+</section>
+{% else %}
+<section id="result-view" class="result-layout">
+  <div class="result-main">
+    <article class="panel product-panel"><div class="result-kicker">LABEL READ · {{ result.overallConfidence }} confidence</div><h2>{{ result.productName }}</h2><p>{{ result.ingredients|length }} ingredients identified{% if result.scannedAt %} · {{ result.scannedAt[:10] }}{% endif %}</p>
+      {% if result.unreadableNotes %}<div class="notice">Some text may be unclear: {{ result.unreadableNotes|join('; ') }}</div>{% endif %}
+      {% if result.allergenStatements %}<div class="allergen-box"><span>PACKAGE ALLERGEN STATEMENT</span><p>{{ result.allergenStatements|join(' · ') }}</p></div>{% endif %}
+    </article>
+    <section class="result-section"><div class="section-heading"><div><p class="eyebrow">PLAIN LANGUAGE</p><h2>Ingredients</h2></div></div>
+      {% for item in result.ingredients %}<article class="ingredient-card"><div class="ingredient-title"><span class="ingredient-index">{{ "%02d"|format(loop.index) }}</span><h3>{{ item.name }}</h3><span class="confidence-pill">{{ item.confidence }} confidence</span></div><p class="purpose">{{ item.purpose }}</p><p>{{ item.context }}</p><span class="evidence-label">Evidence: {{ item.evidenceSignal|replace('-', ' ') }}</span></article>{% endfor %}
+    </section>
+  </div>
+  <aside class="result-side">
+    <article class="panel profile-check"><p class="eyebrow">YOUR PROFILE CHECK</p><h2>Compare with your saved context</h2><p>This scan is saved locally in your browser. Your profile and scan history are not sent to the server.</p><a class="text-link" href="/profile">Review your profile →</a></article>
+    <section class="panel source-panel"><p class="eyebrow">EVIDENCE SOURCES</p><h2>Recent records</h2>
+      {% if result.sources %}{% for source in result.sources %}<article class="source-item"><span>{{ source.publisher }} · {{ source.date }}</span><h3>{{ source.title }}</h3><p>{{ source.summary }}</p><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">Open source record ↗</a></article>{% endfor %}{% else %}<p class="muted">No recent source records were returned. This does not prove that a product is safe.</p>{% endif %}
+      {% if result.sourceStatus.pubmed == 'unavailable' or result.sourceStatus.fda == 'unavailable' %}<p class="muted">One or more evidence sources could not be reached. The label read is shown separately.</p>{% endif %}
+    </section>
+  </aside>
+</section>
+<div class="result-actions"><a class="button button-primary" href="/scan">Scan another product</a><a class="text-link" href="/history">View scan history →</a></div>
+<p class="medical-note"><strong>Remember:</strong> A label shows presence, not amount or personal effect. A possible profile match is a reason to check the package—not a diagnosis or risk score.</p>
+<script id="scan-result-data" type="application/json">{{ result|tojson }}</script>
+{% endif %}
+{% endblock %}

@@ -1,20 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "npm run build:web",
-  "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/api/trpc/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/api/oauth/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "framework": null
 }

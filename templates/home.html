@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">A CLEARER LOOK AT WHAT'S INSIDE</p>
+    <h1>Know what’s<br><em>on the label.</em></h1>
+    <p class="lead">A thoughtful guide to ingredients, possible matches, and the evidence behind them. No scare tactics. No hidden risk score.</p>
+    <a class="button button-primary" href="/scan">Read a product label <span aria-hidden="true">→</span></a>
+    <p class="fine-print">Your profile stays on this device. Your label image is processed for a scan and isn’t saved by Purity.</p>
+  </div>
+  <div class="hero-art" aria-label="Ingredient label illustration">
+    <div class="scan-frame"><div class="frame-corner top-left"></div><div class="frame-corner top-right"></div><div class="frame-corner bottom-left"></div><div class="frame-corner bottom-right"></div>
+      <div class="label-sheet"><span class="tiny-label">INGREDIENTS</span><span class="ingredient-line long"></span><span class="ingredient-line"></span><span class="ingredient-line short"></span><span class="tiny-label allergen">CONTAINS</span><span class="ingredient-line medium"></span><div class="label-stamp">PLAIN<br>LANGUAGE</div></div>
+      <div class="leaf-badge">✳</div>
+    </div>
+    <p class="art-caption">Start with the ingredients panel</p>
+  </div>
+</section>
+<section class="three-points">
+  <article><span class="number">01</span><h2>Read carefully</h2><p>Transcribe only what’s visible and flag uncertainty rather than filling gaps.</p></article>
+  <article><span class="number">02</span><h2>Check your context</h2><p>Possible profile matches are calculated on your device, not sent with the photo.</p></article>
+  <article><span class="number">03</span><h2>Follow the sources</h2><p>Review recent research and FDA recall records with direct links.</p></article>
+</section>
+<section class="recent-panel">
+  <div class="section-heading"><div><p class="eyebrow">ON THIS DEVICE</p><h2>Recent scans</h2></div><a class="text-link" href="/history">View history →</a></div>
+  <div id="recent-scans" class="recent-list"><p class="muted">Your saved scans will appear here.</p></div>
+</section>
+<p class="medical-note"><strong>A note on safety:</strong> A label shows what is listed, not the amount in a serving or how it affects an individual. Use package warnings and qualified medical advice for health decisions.</p>
+{% endblock %}
