@@ -28,8 +28,8 @@ export interface ScanResult {
   overallConfidence: Confidence;
   sources: SourceRecord[];
   sourceStatus: {
-    pubmed: "available" | "unavailable";
-    fda: "available" | "unavailable";
+    pubmed: "available" | "unavailable" | "skipped";
+    fda: "available" | "unavailable" | "skipped";
   };
   scannedAt: string;
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ActivityIndicator, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -6,11 +6,13 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import Constants from "expo-constants";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import TextRecognition from "@react-native-ml-kit/text-recognition";
+import { TextInput } from "react-native";
 import { AppFrame, Brand, PageHeader, palette, PrimaryButton, SectionHeading, Surface } from "@/components/labelens-ui";
 import { useLabelens } from "@/lib/labelens-state";
 import { assessProfile, type EvidenceSignal, type ScanResult, type SourceRecord } from "@/shared/label-analysis";
 
-type SelectedPhoto = { uri: string; base64: string; mimeType: "image/jpeg" | "image/png" | "image/webp" };
+type SelectedPhoto = { uri: string };
 
 const evidenceLabel: Record<EvidenceSignal, string> = {
   mixed: "Evidence is mixed",
@@ -18,12 +20,6 @@ const evidenceLabel: Record<EvidenceSignal, string> = {
   limited: "Limited evidence",
   "no-specific-signal": "No specific signal found",
 };
-
-function normalizeMime(mime?: string | null, uri?: string): SelectedPhoto["mimeType"] {
-  if (mime === "image/png" || uri?.toLowerCase().endsWith(".png")) return "image/png";
-  if (mime === "image/webp" || uri?.toLowerCase().endsWith(".webp")) return "image/webp";
-  return "image/jpeg";
-}
 
 const API_BASE_URL = (
   Constants.expoConfig?.extra?.apiBaseUrl ||
@@ -56,27 +52,44 @@ export default function ScanScreen() {
   const [photo, setPhoto] = useState<SelectedPhoto | null>(null);
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [fallbackVisible, setFallbackVisible] = useState(false);
+  const [productName, setProductName] = useState("");
+  const [pastedIngredients, setPastedIngredients] = useState("");
+  const [readingLocally, setReadingLocally] = useState(false);
+  const generation = useRef(0);
+  const controller = useRef<AbortController | null>(null);
   const scan = useMutation({
-    mutationFn: async (payload: { imageBase64: string; mimeType: SelectedPhoto["mimeType"] }): Promise<ScanResult> => {
-      const response = await fetch(`${API_BASE_URL}/api/scan`, {
+    mutationFn: async (payload: { ingredientsText: string; productName?: string; generation: number }): Promise<ScanResult> => {
+      const activeController = new AbortController();
+      controller.current = activeController;
+      const response = await fetch(`${API_BASE_URL}/api/scan-text`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...payload, fetch_live_sources: true }),
+        body: JSON.stringify({ ingredientsText: payload.ingredientsText, ...(payload.productName?.trim() ? { productName: payload.productName.trim() } : {}), fetch_live_sources: false }),
+        signal: activeController.signal,
       });
       const body: unknown = await response.json().catch(() => null);
       if (!response.ok) {
         const apiMessage = typeof body === "object" && body !== null && "error" in body
           ? (body as { error?: { message?: unknown } }).error?.message
           : undefined;
-        throw new Error(typeof apiMessage === "string" ? apiMessage : `Purity could not read this label (HTTP ${response.status}).`);
+        throw new Error(typeof apiMessage === "string" ? apiMessage : `Purity could not read these ingredients (HTTP ${response.status}).`);
       }
       if (typeof body !== "object" || body === null || !("ingredients" in body) || !Array.isArray((body as { ingredients?: unknown }).ingredients)) {
         throw new Error("The scan service returned an unexpected result. Please try again.");
       }
-      return body as ScanResult;
+      const result = body as ScanResult;
+      if (result.ingredients.length === 0) throw new Error("No readable ingredient list was found.");
+      return result;
     },
-    onSuccess: (data) => { setScanResult(data); addScan(data); setErrorMessage(""); },
-    onError: (error) => setErrorMessage(error.message || "Something interrupted the scan. Please try again."),
+    onSuccess: (data, variables) => {
+      if (variables.generation !== generation.current) return;
+      setScanResult(data); addScan(data); setErrorMessage(""); setFallbackVisible(false);
+    },
+    onError: (error, variables) => {
+      if (variables.generation !== generation.current || (error instanceof Error && error.name === "AbortError")) return;
+      setErrorMessage(error.message || "Purity could not read the ingredients."); setFallbackVisible(true);
+    },
   });
   const selectedHistory = historyId ? history.find((entry) => entry.id === historyId) : undefined;
   const result = selectedHistory?.result ?? scanResult;
@@ -92,13 +105,11 @@ export default function ScanScreen() {
       if (!permission.granted) { setErrorMessage("Photo-library access is needed to choose a label image."); return; }
     }
     try {
-      const options: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], quality: 0.68, base64: true, exif: false };
+      const options: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], quality: 0.65, exif: false };
       const picked = source === "camera" ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options);
       if (picked.canceled || !picked.assets?.[0]) return;
       const asset = picked.assets[0];
-      if (!asset.base64) { setErrorMessage("That photo could not be prepared. Please choose another image."); return; }
-      if (asset.base64.length > 5_500_000) { setErrorMessage("This image is too large to scan. Try a closer crop or a lower-resolution photo."); return; }
-      setPhoto({ uri: asset.uri, base64: asset.base64, mimeType: normalizeMime(asset.mimeType, asset.uri) });
+      setPhoto({ uri: asset.uri });
       setScanResult(null);
       router.setParams({ historyId: undefined });
       setErrorMessage("");
@@ -108,15 +119,44 @@ export default function ScanScreen() {
   }
 
   function startFresh() {
-    setPhoto(null); setScanResult(null); setErrorMessage("");
+    generation.current += 1;
+    controller.current?.abort(); controller.current = null;
+    scan.reset();
+    setPhoto(null); setScanResult(null); setErrorMessage(""); setFallbackVisible(false);
+    setReadingLocally(false); setProductName(""); setPastedIngredients("");
     router.setParams({ historyId: undefined });
   }
 
-  function runScan() {
-    if (!photo || scan.isPending) return;
-    setErrorMessage("");
-    scan.mutate({ imageBase64: photo.base64, mimeType: photo.mimeType });
+  async function runScan() {
+    if (!photo || scan.isPending || readingLocally) return;
+    const currentGeneration = ++generation.current;
+    setErrorMessage(""); setFallbackVisible(false); setReadingLocally(true);
+    try {
+      const recognized = await TextRecognition.recognize(photo.uri);
+      if (currentGeneration !== generation.current) return;
+      const ingredientsText = recognized.text?.trim();
+      if (!ingredientsText) throw new Error("No text could be read from this photo.");
+      setReadingLocally(false);
+      scan.mutate({ ingredientsText, productName, generation: currentGeneration });
+    } catch (error) {
+      if (currentGeneration !== generation.current) return;
+      setReadingLocally(false); setFallbackVisible(true);
+      setErrorMessage(error instanceof Error ? error.message : "Text recognition did not work. You can paste the ingredients instead.");
+    }
   }
+
+  function analyzePastedIngredients() {
+    const text = pastedIngredients.trim();
+    if (!text || scan.isPending) return;
+    setErrorMessage(""); setFallbackVisible(false);
+    scan.mutate({ ingredientsText: text, productName, generation: ++generation.current });
+  }
+
+  const openGoogleImages = () => {
+    const query = productName.trim();
+    if (!query) { setErrorMessage("Enter a brand or product name to search."); setFallbackVisible(true); return; }
+    void Linking.openURL(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`).catch(() => setErrorMessage("Could not open Google Images."));
+  };
 
   const assessment = result ? assessProfile(result, profile) : null;
 
@@ -157,23 +197,35 @@ export default function ScanScreen() {
               {photo ? (
                 <View style={styles.photoActions}>
                   <Text style={styles.readyText}><Ionicons name="checkmark-circle" size={15} color="#47785B" />  Label photo ready to read</Text>
-                  <PrimaryButton title={scan.isPending ? "Reading your label…" : "Analyze ingredients"} icon="scan-outline" onPress={runScan} disabled={scan.isPending} />
+                  <PrimaryButton title={(readingLocally || scan.isPending) ? "Reading your label…" : "Analyze ingredients"} icon="scan-outline" onPress={runScan} disabled={scan.isPending || readingLocally} />
                 </View>
               ) : null}
 
-              {scan.isPending ? (
+              {(scan.isPending || readingLocally) ? (
                 <Surface style={styles.loadingCard}>
                   <ActivityIndicator color={palette.ink} />
-                  <View style={{ flex: 1 }}><Text style={styles.loadingTitle}>Taking a closer look</Text><Text style={styles.loadingCopy}>Reading the text, then checking current research and recall records.</Text></View>
+                  <View style={{ flex: 1 }}><Text style={styles.loadingTitle}>{readingLocally ? "Reading text on your device" : "Analyzing ingredients"}</Text><Text style={styles.loadingCopy}>Your photo stays on this device. No live source lookups are being made.</Text></View>
                 </Surface>
               ) : null}
               {errorMessage ? <View style={styles.errorBox}><Ionicons name="alert-circle-outline" size={19} color={palette.coral} /><Text style={styles.errorText}>{errorMessage}</Text></View> : null}
 
+              {fallbackVisible && !scan.isPending && !readingLocally ? (
+                <Surface style={styles.fallbackCard}>
+                  <Text style={styles.fallbackTitle}>Try another way</Text>
+                  <Text style={styles.fallbackCopy}>Search for this product or paste the ingredient list from its product page.</Text>
+                  <TextInput value={productName} onChangeText={setProductName} placeholder="Brand or product name" style={styles.input} />
+                  <Pressable style={styles.googleButton} onPress={openGoogleImages}><Ionicons name="search-outline" size={17} color={palette.white} /><Text style={styles.googleButtonText}>Search Google Images</Text></Pressable>
+                  <Text style={styles.googlePrivacy}>Only the typed search text is shared with Google. No image is uploaded.</Text>
+                  <TextInput value={pastedIngredients} onChangeText={setPastedIngredients} placeholder="Paste ingredients and allergen statements here" multiline textAlignVertical="top" style={[styles.input, styles.multilineInput]} />
+                  <PrimaryButton title="Analyze pasted ingredients" icon="document-text-outline" onPress={analyzePastedIngredients} disabled={!pastedIngredients.trim() || scan.isPending} />
+                </Surface>
+              ) : null}
+
               <View style={styles.privacyCard}>
                 <Ionicons name="lock-closed-outline" size={17} color={palette.ink} />
-                <Text style={styles.privacyText}>Your label photo is processed by Purity. If local OCR cannot read it, the photo may be sent to OpenAI for label transcription. Purity does not store label photos; your health profile stays on this device and is not sent.</Text>
+                <Text style={styles.privacyText}>Text is read on your device. Only recognized or pasted ingredient text (and an optional product name) is sent to Purity for analysis—not the photo or your profile. The photo is not uploaded.</Text>
               </View>
-              <View style={styles.sourceFootnote}><Ionicons name="globe-outline" size={15} color={palette.muted} /><Text style={styles.sourceFootnoteText}>Evidence sources: PubMed research and U.S. FDA food-recall records.</Text></View>
+              <View style={styles.sourceFootnote}><Ionicons name="globe-outline" size={15} color={palette.muted} /><Text style={styles.sourceFootnoteText}>Live PubMed and FDA lookups are skipped for faster scans; listed records may be unavailable or omitted.</Text></View>
             </>
           ) : (
             <>
@@ -249,6 +301,14 @@ const styles = StyleSheet.create({
   loadingCard: { marginHorizontal: 18, marginTop: 15, flexDirection: "row", gap: 14, alignItems: "center" },
   loadingTitle: { color: palette.ink, fontWeight: "800", fontSize: 14 },
   loadingCopy: { color: palette.muted, fontSize: 12, lineHeight: 17, marginTop: 3 },
+  fallbackCard: { marginHorizontal: 18, marginTop: 14, padding: 16, gap: 10 },
+  fallbackTitle: { color: palette.ink, fontWeight: "800", fontSize: 16 },
+  fallbackCopy: { color: palette.muted, fontSize: 12, lineHeight: 17 },
+  input: { minHeight: 46, borderWidth: 1, borderColor: palette.line, backgroundColor: palette.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, color: palette.ink, fontSize: 13 },
+  multilineInput: { minHeight: 104 },
+  googleButton: { minHeight: 46, borderRadius: 13, backgroundColor: palette.ink, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" },
+  googleButtonText: { color: palette.white, fontSize: 12, fontWeight: "800" },
+  googlePrivacy: { color: palette.muted, fontSize: 10, lineHeight: 15 },
   errorBox: { marginHorizontal: 20, marginTop: 12, padding: 13, borderRadius: 14, backgroundColor: palette.coralPale, flexDirection: "row", alignItems: "flex-start", gap: 8 },
   errorText: { flex: 1, color: "#853F36", fontSize: 12, lineHeight: 17 },
   privacyCard: { marginHorizontal: 20, marginTop: 17, padding: 13, borderRadius: 15, backgroundColor: palette.sage, flexDirection: "row", alignItems: "flex-start", gap: 9 },

@@ -75,6 +75,40 @@ class BrowserAppTests(unittest.TestCase):
         self.assertIn('sourceStatus', data)
         self.assertIn('scannedAt', data)
 
+    def test_text_scan_returns_shared_contract_offline_by_default(self):
+        response = self.client.post('/api/scan-text', json={
+            'ingredientsText': 'Chickpeas, tomato, salt',
+            'productName': 'Chana Masala',
+            'allergenStatements': ['Contains soy'],
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        data = response.json()
+        expected = {
+            'productName', 'ingredients', 'allergenStatements', 'unreadableNotes',
+            'overallConfidence', 'score', 'scaleLabel', 'scaleTone', 'summary',
+            'biggestConcerns', 'matchedIngredients', 'unknownIngredients', 'sources',
+            'sourceStatus', 'scannedAt',
+        }
+        self.assertEqual(set(data), expected)
+        self.assertEqual(data['productName'], 'Chana Masala')
+        self.assertEqual(data['allergenStatements'], ['Contains soy'])
+        self.assertTrue(data['ingredients'])
+        self.assertEqual(data['sourceStatus']['pubmed'], 'skipped')
+        self.assertEqual(data['sourceStatus']['fda'], 'skipped')
+
+    def test_text_scan_rejects_empty_missing_and_overlong_text(self):
+        for payload in ({'ingredientsText': '   '}, {}, {'ingredientsText': 'x' * 10_001}):
+            with self.subTest(payload_keys=list(payload)):
+                response = self.client.post('/api/scan-text', json=payload)
+                self.assertEqual(response.status_code, 400)
+                self.assertIn('error', response.json())
+
+    @patch('app._ingredient_cards', return_value=[])
+    def test_text_scan_rejects_analysis_with_no_ingredient_cards(self, _cards):
+        response = self.client.post('/api/scan-text', json={'ingredientsText': 'Chickpeas, tomato'})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('No readable ingredient list', response.json()['error']['message'])
+
 
 if __name__ == '__main__':
     unittest.main()

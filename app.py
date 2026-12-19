@@ -27,6 +27,13 @@ class JsonScanRequest(BaseModel):
     mimeType: str = Field(pattern=r"^image/(jpeg|png|webp)$")
 
 
+class JsonTextScanRequest(BaseModel):
+    ingredientsText: str = Field(min_length=1, max_length=10_000)
+    productName: str | None = Field(default=None, max_length=140)
+    allergenStatements: list[str] = Field(default_factory=list, max_length=12)
+    fetch_live_sources: bool = False
+
+
 def client_ip(request: Request) -> str:
     forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
     return forwarded or (request.client.host if request.client else "unknown")
@@ -99,7 +106,34 @@ def analyze_image(image: bytes, mime_type: str, ip: str, fetch_live_sources: boo
         fetch_live_sources=False,
     )
 
-    ingredient_cards = _ingredient_cards(report)
+    return _report_response(report, ingredient_cards=None, fetch_live_sources=fetch_live_sources)
+
+
+def analyze_ingredients_text(ingredients_text: str, product_name: str | None, allergen_statements: list[str], ip: str, fetch_live_sources: bool = False) -> dict[str, Any]:
+    """Analyze caller-provided ingredient text without OCR or network by default."""
+    if not _rate_limit(ip):
+        raise ValueError("Scan limit reached for now. Please try again later.")
+    text = ingredients_text.strip()
+    if not text:
+        raise ValueError("Ingredient text is required.")
+    if len(text) > 10_000:
+        raise ValueError("Ingredient text must be 10,000 characters or fewer.")
+    report = analyze_text_and_report(
+        ingredients_text=text,
+        product_name=(product_name or "Analyzed product").strip() or "Analyzed product",
+        allergen_statements=allergen_statements,
+        unreadable_notes=[],
+        overall_confidence="high",
+        fetch_live_sources=False,
+    )
+    return _report_response(report, fetch_live_sources=fetch_live_sources)
+
+
+def _report_response(report: Any, ingredient_cards: list[dict[str, Any]] | None = None, fetch_live_sources: bool = False) -> dict[str, Any]:
+    ingredient_cards = ingredient_cards if ingredient_cards is not None else _ingredient_cards(report)
+    if not ingredient_cards:
+        raise ValueError("No readable ingredient list was found. Provide a comma-separated ingredient list.")
+
     sources: list[dict[str, Any]] = [s.__dict__ for s in report.sources]
     source_status = dict(report.source_status)
 
@@ -118,6 +152,9 @@ def analyze_image(image: bytes, mime_type: str, ip: str, fetch_live_sources: boo
         except Exception as exc:
             source_status["fda"] = "unavailable"
             print(f"FDA lookup failed: {type(exc).__name__}")
+    else:
+        source_status["pubmed"] = "skipped"
+        source_status["fda"] = "skipped"
 
     return {
         "productName": report.product_name,
@@ -213,6 +250,20 @@ class JsonScanRequestExtended(BaseModel):
     imageBase64: str = Field(min_length=1, max_length=5_600_000)
     mimeType: str = Field(pattern=r"^image/(jpeg|png|webp)$")
     fetch_live_sources: bool = False
+
+
+@app.post("/api/scan-text")
+def api_scan_text(payload: JsonTextScanRequest, request: Request) -> JSONResponse:
+    if any(not isinstance(value, str) or len(value) > 120 for value in payload.allergenStatements):
+        return json_error(400, "Allergen statements must be strings of 120 characters or fewer.")
+    try:
+        result = analyze_ingredients_text(payload.ingredientsText, payload.productName, payload.allergenStatements, client_ip(request), payload.fetch_live_sources)
+        return JSONResponse(content=result)
+    except ValueError as exc:
+        return json_error(429 if "limit" in str(exc).lower() else 400, str(exc))
+    except Exception as exc:
+        print(f"Text scan failed: {type(exc).__name__}")
+        return json_error(500, "The scan service had a problem. Please try again later.")
 
 
 @app.post("/api/scan")

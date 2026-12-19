@@ -2,7 +2,7 @@ import unittest
 import json
 from unittest.mock import MagicMock, patch
 
-from purity_scan import _call_openai_vision, _call_vision, _normalize_result, _valid_image
+from purity_scan import _call_openai_vision, _call_vision, _has_tesseract_binary, _normalize_result, _valid_image
 
 
 class ScanServiceTests(unittest.TestCase):
@@ -54,6 +54,18 @@ class ScanServiceTests(unittest.TestCase):
             result = _call_vision(b"image bytes", "image/jpeg")
         self.assertEqual(result, expected)
         fallback.assert_called_once_with(b"image bytes", "image/jpeg")
+
+    def test_tesseract_detection_uses_external_executable_lookup(self):
+        with patch('purity_scan.shutil.which', return_value=None) as which:
+            self.assertFalse(_has_tesseract_binary())
+        which.assert_called_once_with('tesseract')
+        with patch('purity_scan.shutil.which', return_value='/usr/bin/tesseract'):
+            self.assertTrue(_has_tesseract_binary())
+
+    def test_no_tesseract_or_server_key_raises_setup_error(self):
+        with patch('purity_scan.HAS_TESSERACT', False), patch.dict('os.environ', {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, 'install the Tesseract OCR executable'):
+                _call_vision(b'image bytes', 'image/jpeg')
 
 
 if __name__ == "__main__":

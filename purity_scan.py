@@ -6,6 +6,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import time
 import urllib.error
 import urllib.parse
@@ -15,10 +16,14 @@ from typing import Any
 # Prefer local OCR; use OpenAI vision only as an optional server-side fallback.
 HAS_TESSERACT = False
 
+
+def _has_tesseract_binary() -> bool:
+    return shutil.which("tesseract") is not None
+
 try:
     import pytesseract
     from PIL import Image, ImageEnhance, ImageFilter
-    HAS_TESSERACT = True
+    HAS_TESSERACT = _has_tesseract_binary()
 except ImportError:
     pass
 
@@ -164,7 +169,7 @@ def _call_vision(image_data: bytes, mime: str) -> dict[str, Any]:
     if not HAS_TESSERACT:
         if os.environ.get("OPENAI_API_KEY"):
             return _call_openai_vision(image_data, mime)
-        raise RuntimeError("Label reading is unavailable. Please try again later.")
+        raise RuntimeError("Label reading is unavailable: install the Tesseract OCR executable or configure a server-side vision API key.")
     
     try:
         import io
