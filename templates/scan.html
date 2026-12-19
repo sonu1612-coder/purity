@@ -6,7 +6,20 @@
 <section class="scan-layout">
   <div class="panel scan-panel">
     <form method="post" action="/scan" enctype="multipart/form-data" id="scan-form">
-      <label class="upload-area" for="photo"><span class="upload-icon">＋</span><strong>Choose a label photo</strong><span>JPEG, PNG or WebP · up to 4 MB</span><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <button class="button button-primary full-width camera-launch" type="button" id="open-camera">Open camera <span aria-hidden="true">◉</span></button>
+      <section id="camera-panel" class="camera-panel hidden" aria-label="Camera controls">
+        <div class="camera-viewport"><video id="camera-preview" autoplay playsinline muted aria-label="Live camera preview"></video><div class="camera-frame" aria-hidden="true"></div></div>
+        <p id="camera-status" class="camera-status" role="status">Tap the preview to autofocus when your camera supports it.</p>
+        <div class="camera-controls">
+          <label id="lens-control" class="camera-control hidden">Camera / lens<select id="camera-device" aria-label="Choose camera lens"></select></label>
+          <label id="zoom-control" class="camera-control hidden">Zoom <output id="zoom-value" for="zoom-range">1×</output><input id="zoom-range" type="range" min="1" max="1" step="0.1" value="1" aria-label="Camera zoom"></label>
+          <button id="torch-toggle" class="button camera-small-button hidden" type="button">Turn light on</button>
+        </div>
+        <div class="camera-actions"><button id="capture-photo" class="button button-primary" type="button">Capture label</button><button id="close-camera" class="button camera-small-button" type="button">Close camera</button></div>
+        <p class="camera-tip">Use the standard lens for the sharpest small text. An ultra-wide lens fits more in frame but can reduce detail; available lenses and controls depend on your device and browser.</p>
+      </section>
+      <p id="camera-message" class="camera-status" role="status" aria-live="polite">Camera controls require HTTPS and permission. Zoom, lens switching, focus, and light appear only when your device exposes them.</p>
+      <label class="upload-area" for="photo"><span class="upload-icon">＋</span><strong>Choose or capture a label photo</strong><span>Common image formats · large images optimized on this device</span><input id="photo" name="photo" type="file" accept="image/*" capture="environment" required></label>
       <div id="photo-preview" class="photo-preview hidden"><img id="preview-image" alt="Selected package label"><button id="change-photo" type="button" class="change-photo">Change photo</button></div>
       <button class="button button-primary full-width" type="submit" id="submit-scan">Analyze ingredients <span aria-hidden="true">⌕</span></button>
     </form>
