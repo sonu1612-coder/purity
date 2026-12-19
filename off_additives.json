@@ -1,0 +1,6490 @@
+{
+ "generated_from": "https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/additives.txt",
+ "license": "CC-BY-SA (Open Food Facts)",
+ "count": 541,
+ "additives": {
+  "E100": {
+   "e_number": "E100",
+   "name": "E100(ii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E106": {
+   "e_number": "E106",
+   "name": "flavin mononucleotide",
+   "synonyms": [
+    "E106"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E101": {
+   "e_number": "E101",
+   "name": "E101(iv)",
+   "synonyms": [
+    "Riboflavin from Ashbya gossypii"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E101a": {
+   "e_number": "E101a",
+   "name": "E101a food additive",
+   "synonyms": [
+    "E101a"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E102": {
+   "e_number": "E102",
+   "name": "Tartrazine",
+   "synonyms": [
+    "E102",
+    "Yellow 5",
+    "Yellow number 5",
+    "Yellow no 5",
+    "Yellow no5",
+    "FD&C Yellow 5",
+    "FD&C Yellow no 5",
+    "FD&C Yellow no5"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tartrazine",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E103": {
+   "e_number": "E103",
+   "name": "Alkannin",
+   "synonyms": [
+    "E103"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E104": {
+   "e_number": "E104",
+   "name": "Quinoline yellow",
+   "synonyms": [
+    "E104",
+    "Quinoline Yellow WS",
+    "C.I. 47005",
+    "Food Yellow 13"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E105": {
+   "e_number": "E105",
+   "name": "Fast Yellow AB",
+   "synonyms": [
+    "E105"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E107": {
+   "e_number": "E107",
+   "name": "Yellow 2G",
+   "synonyms": [
+    "E107"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E110": {
+   "e_number": "E110",
+   "name": "Sunset yellow FCF",
+   "synonyms": [
+    "E110",
+    "CI Food Yellow 3",
+    "Orange Yellow S",
+    "FD&C Yellow 6",
+    "FD & C Yellow No.6",
+    "FD and C Yellow No. 6",
+    "Yellow No.6",
+    "Yellow 6"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E111": {
+   "e_number": "E111",
+   "name": "Orange GGN",
+   "synonyms": [
+    "E111",
+    "Alpha-naphthol",
+    "Alpha-naphtol",
+    "alpha-naphthol orange"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E120": {
+   "e_number": "E120",
+   "name": "Cochineal",
+   "synonyms": [
+    "E120",
+    "carminic acid",
+    "carmines",
+    "Natural Red 4",
+    "Cochineal Red"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Carmine",
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E121": {
+   "e_number": "E121",
+   "name": "Citrus Red 2",
+   "synonyms": [
+    "E121"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E122": {
+   "e_number": "E122",
+   "name": "Azorubine",
+   "synonyms": [
+    "E122",
+    "carmoisine",
+    "Food Red 3",
+    "Brillantcarmoisin O",
+    "Acid Red 14",
+    "Azorubin S",
+    "C.I. 14720"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E123": {
+   "e_number": "E123",
+   "name": "Amaranth",
+   "synonyms": [
+    "E123",
+    "FD&C Red 2"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E124": {
+   "e_number": "E124",
+   "name": "Ponceau 4r",
+   "synonyms": [
+    "E124",
+    "cochineal red a",
+    "CI Food Red 7",
+    "Brilliant Scarlet 4R",
+    "Ponceau"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E125": {
+   "e_number": "E125",
+   "name": "Scarlet GN",
+   "synonyms": [
+    "E125",
+    "C.I. Food Red 1",
+    "Ponceau SX",
+    "FD&C Red No. 4",
+    "C.I. 14700"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E126": {
+   "e_number": "E126",
+   "name": "Ponceau 6R",
+   "synonyms": [
+    "E126"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E127": {
+   "e_number": "E127",
+   "name": "Erythrosine",
+   "synonyms": [
+    "E127",
+    "FD&C Red 3",
+    "FD & C Red No.3",
+    "Red No. 3",
+    "FD&C Red no3",
+    "FD and C Red 3",
+    "Red 3",
+    "Red 3 lake"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Erythrosine",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E128": {
+   "e_number": "E128",
+   "name": "Red 2G",
+   "synonyms": [
+    "E128"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E129": {
+   "e_number": "E129",
+   "name": "Allura red",
+   "synonyms": [
+    "E129",
+    "Allura red ac",
+    "Allura Red AC",
+    "FD&C Red 40",
+    "FD and C Red 40",
+    "Red 40",
+    "Red no40",
+    "Red no. 40"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E130": {
+   "e_number": "E130",
+   "name": "Indanthrene blue RS",
+   "synonyms": [
+    "E130",
+    "Indanthrone blue",
+    "indanthrene"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E131": {
+   "e_number": "E131",
+   "name": "Patent blue v",
+   "synonyms": [
+    "E131",
+    "Food Blue 5",
+    "Sulphan Blue",
+    "Acid Blue 3",
+    "L-Blau 3",
+    "C-Blau 20",
+    "Patentblau V",
+    "Sky Blue"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Patent_Blue_V",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E132": {
+   "e_number": "E132",
+   "name": "Indigotine",
+   "synonyms": [
+    "E132",
+    "indigo carmine",
+    "FD&C Blue 2",
+    "FD and C Blue 2",
+    "C.I. Food Blue 2",
+    "Blue 2 lake",
+    "Blue 2"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Indigo_carmine",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E133": {
+   "e_number": "E133",
+   "name": "Brilliant blue FCF",
+   "synonyms": [
+    "E133",
+    "FD&C Blue 1",
+    "FD and C Blue 1",
+    "Blue 1",
+    "fd&c blue no. 1",
+    "Blue 1 lake"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Brilliant_Blue_FCF",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E140": {
+   "e_number": "E140",
+   "name": "E140(ii)",
+   "synonyms": [
+    "Chlorophyllins",
+    "CI Natural Green 5",
+    "Sodium Chlorophyllin"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Chlorophyllin",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E141": {
+   "e_number": "E141",
+   "name": "E141(ii)",
+   "synonyms": [
+    "Copper complexes of chlorophyllins",
+    "Sodium Copper Chlorophyllin",
+    "Potassium Copper Chlorophyllin",
+    "Copper Chlorophyllin"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E142": {
+   "e_number": "E142",
+   "name": "Green s",
+   "synonyms": [
+    "E142",
+    "CI Food Green 4"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Green_S",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E143": {
+   "e_number": "E143",
+   "name": "Fast Green FCF",
+   "synonyms": [
+    "E143",
+    "Food green 3",
+    "C.I. 42053",
+    "Solid Green FCF",
+    "Green 1724",
+    "FD&C Green No. 3",
+    "Green 3"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E150": {
+   "e_number": "E150",
+   "name": "Caramel",
+   "synonyms": [
+    "E150"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Caramel",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E150a": {
+   "e_number": "E150a",
+   "name": "Plain caramel",
+   "synonyms": [
+    "E150a",
+    "caramel color",
+    "caramel coloring"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Caramel_color",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E150b": {
+   "e_number": "E150b",
+   "name": "Caustic sulphite caramel",
+   "synonyms": [
+    "E150b",
+    "caramel E150b"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E150c": {
+   "e_number": "E150c",
+   "name": "Ammonia caramel",
+   "synonyms": [
+    "E150c",
+    "baker's caramel",
+    "confectioner's caramel",
+    "beer caramel",
+    "Caramel Color Ammonia"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E150d": {
+   "e_number": "E150d",
+   "name": "Sulphite ammonia caramel",
+   "synonyms": [
+    "E150d",
+    "Sulfite ammonia caramel",
+    "Caramel Colour Ammonium Sulphite Process",
+    "Colour Sulphite Ammonia Caramel",
+    "Sulfite ammonia caramel",
+    "Colour E150d",
+    "Food Colour 150d",
+    "CAS 8028-89-5"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E151": {
+   "e_number": "E151",
+   "name": "Brilliant black bn",
+   "synonyms": [
+    "E151",
+    "black pn",
+    "E 151",
+    "C.I. 28440",
+    "Brilliant Black PN",
+    "Food Black 1",
+    "Naphthol Black",
+    "C.I. Food Brown 1"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E152": {
+   "e_number": "E152",
+   "name": "Black 7984",
+   "synonyms": [
+    "E152",
+    "Food Black 2",
+    "carbon black"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E153": {
+   "e_number": "E153",
+   "name": "Vegetable carbon",
+   "synonyms": [
+    "E153"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E154": {
+   "e_number": "E154",
+   "name": "Brown FK",
+   "synonyms": [
+    "E154",
+    "Kipper Brown"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E155": {
+   "e_number": "E155",
+   "name": "Brown ht",
+   "synonyms": [
+    "E155",
+    "Chocolate brown HT"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E159": {
+   "e_number": "E159",
+   "name": "E15x food additive",
+   "synonyms": [
+    "E15x"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160": {
+   "e_number": "E160",
+   "name": "Carotenoids",
+   "synonyms": [
+    "E160"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160a": {
+   "e_number": "E160a",
+   "name": "E160a(iv)",
+   "synonyms": [
+    "Algal carotenes"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160b": {
+   "e_number": "E160b",
+   "name": "E160b(iii)",
+   "synonyms": [
+    "Oil-extracted annatto"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160c": {
+   "e_number": "E160c",
+   "name": "E160c(ii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160d": {
+   "e_number": "E160d",
+   "name": "E160d(iii)",
+   "synonyms": [
+    "Lycopene\\",
+    "Blakeslea trispora"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160e": {
+   "e_number": "E160e",
+   "name": "Beta-apo-8′-carotenal (c30)",
+   "synonyms": [
+    "E160e",
+    "Apocarotenal",
+    "Beta-apo-8'-carotenal",
+    "C.I. Food orange 6",
+    "E number 160E",
+    "Trans-beta-apo-8'-carotenal",
+    "C30H40O",
+    "apo carotenal"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E160f": {
+   "e_number": "E160f",
+   "name": "Ethyl ester of beta-apo-8'-carotenic acid (C 30)",
+   "synonyms": [
+    "E160f",
+    "Ethyl ester of beta-apo-8'-carotenic acid",
+    "Food orange 7"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161": {
+   "e_number": "E161",
+   "name": "Astaxanthin",
+   "synonyms": [
+    "E161j"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161a": {
+   "e_number": "E161a",
+   "name": "Flavoxanthin",
+   "synonyms": [
+    "E161a"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161b": {
+   "e_number": "E161b",
+   "name": "E161b(iii)",
+   "synonyms": [
+    "Lutein esters from Tagetes erecta"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161c": {
+   "e_number": "E161c",
+   "name": "Cryptoaxanthin",
+   "synonyms": [
+    "E161c",
+    "Cryptoxanthin"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161d": {
+   "e_number": "E161d",
+   "name": "Rubixanthin",
+   "synonyms": [
+    "E161d"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161e": {
+   "e_number": "E161e",
+   "name": "Violaxanthin",
+   "synonyms": [
+    "E161e"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161f": {
+   "e_number": "E161f",
+   "name": "Rhodoxanthin",
+   "synonyms": [
+    "E161f"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161g": {
+   "e_number": "E161g",
+   "name": "Canthaxanthin",
+   "synonyms": [
+    "E161g"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E161h": {
+   "e_number": "E161h",
+   "name": "E161h(ii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E162": {
+   "e_number": "E162",
+   "name": "Beetroot red",
+   "synonyms": [
+    "E162",
+    "betanin"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163": {
+   "e_number": "E163",
+   "name": "E163(xi)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163a": {
+   "e_number": "E163a",
+   "name": "Cyanidin",
+   "synonyms": [
+    "E163a"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163b": {
+   "e_number": "E163b",
+   "name": "Delphinidin",
+   "synonyms": [
+    "E163b"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163c": {
+   "e_number": "E163c",
+   "name": "Malvidin",
+   "synonyms": [
+    "E163c"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163d": {
+   "e_number": "E163d",
+   "name": "Pelargonidin",
+   "synonyms": [
+    "E163d"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163e": {
+   "e_number": "E163e",
+   "name": "Peonidin",
+   "synonyms": [
+    "E163e"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E163f": {
+   "e_number": "E163f",
+   "name": "Petunidin",
+   "synonyms": [
+    "E163f"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E164": {
+   "e_number": "E164",
+   "name": "saffron",
+   "synonyms": [
+    "E164",
+    "Gardenia Yellow"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Saffron",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E165": {
+   "e_number": "E165",
+   "name": "Gardenia Blue",
+   "synonyms": [
+    "E165"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E166": {
+   "e_number": "E166",
+   "name": "Sandalwood",
+   "synonyms": [
+    "E166"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E170": {
+   "e_number": "E170",
+   "name": "E170(ii)",
+   "synonyms": [
+    "Calcium hydrogen carbonate",
+    "Calcium bicarbonate",
+    "Calcium acid carbonate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E171": {
+   "e_number": "E171",
+   "name": "Titanium dioxide",
+   "synonyms": [
+    "E171",
+    "titanium dioxide color"
+   ],
+   "category": "colour",
+   "wikipedia": "https://en.wikipedia.org/wiki/Titanium_dioxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E172": {
+   "e_number": "E172",
+   "name": "E172(iii)",
+   "synonyms": [
+    "Yellow iron oxide"
+   ],
+   "category": "colour",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E173": {
+   "e_number": "E173",
+   "name": "Aluminium",
+   "synonyms": [
+    "E173",
+    "Aluminum",
+    "element 13"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E174": {
+   "e_number": "E174",
+   "name": "Silver",
+   "synonyms": [
+    "E174",
+    "element 47"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E175": {
+   "e_number": "E175",
+   "name": "Gold",
+   "synonyms": [
+    "E175",
+    "Pigment Metal 3",
+    "element 79"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E180": {
+   "e_number": "E180",
+   "name": "Litholrubine bk",
+   "synonyms": [
+    "E180",
+    "CI Pigment Red 57",
+    "Rubinpigment",
+    "Pigment Rubine",
+    "Lithol rubine bk"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E181": {
+   "e_number": "E181",
+   "name": "Tannin",
+   "synonyms": [
+    "E181"
+   ],
+   "category": "colour,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E182": {
+   "e_number": "E182",
+   "name": "Orcein",
+   "synonyms": [
+    "E182"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E200": {
+   "e_number": "E200",
+   "name": "Sorbic acid",
+   "synonyms": [
+    "E200"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sorbic_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E201": {
+   "e_number": "E201",
+   "name": "Sodium sorbate",
+   "synonyms": [
+    "E201",
+    "sodium (E\\",
+    "E)-hexa-2\\",
+    "4-dienoate"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E202": {
+   "e_number": "E202",
+   "name": "Potassium sorbate",
+   "synonyms": [
+    "E202"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_sorbate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E203": {
+   "e_number": "E203",
+   "name": "Calcium sorbate",
+   "synonyms": [
+    "E203"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_sorbate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E209": {
+   "e_number": "E209",
+   "name": "Heptylparaben",
+   "synonyms": [
+    "E209"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E210": {
+   "e_number": "E210",
+   "name": "Benzoic acid",
+   "synonyms": [
+    "E210"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E211": {
+   "e_number": "E211",
+   "name": "Sodium benzoate",
+   "synonyms": [
+    "E211"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_benzoate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E212": {
+   "e_number": "E212",
+   "name": "Potassium benzoate",
+   "synonyms": [
+    "E212"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E213": {
+   "e_number": "E213",
+   "name": "Calcium benzoate",
+   "synonyms": [
+    "E213"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E214": {
+   "e_number": "E214",
+   "name": "Ethyl p-hydroxybenzoate",
+   "synonyms": [
+    "E214",
+    "Ethylparaben",
+    "ethyl para-hydroxybenzoate"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E215": {
+   "e_number": "E215",
+   "name": "Sodium ethyl p-hydroxybenzoate",
+   "synonyms": [
+    "E215"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E216": {
+   "e_number": "E216",
+   "name": "Propyl para-hydroxybenzoate",
+   "synonyms": [
+    "E216",
+    "Sodium Salt of Propyl-p-hydroxy Benzoic Acid",
+    "Propylparaben",
+    "propyl paraben"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E217": {
+   "e_number": "E217",
+   "name": "Sodium propyl para-hydroxybenzoate",
+   "synonyms": [
+    "E217"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E218": {
+   "e_number": "E218",
+   "name": "Methyl p-hydroxybenzoate",
+   "synonyms": [
+    "E218",
+    "Methylparaben",
+    "methyl 4-hydroxybenzoate",
+    "methyl paraben"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E219": {
+   "e_number": "E219",
+   "name": "Sodium methyl p-hydroxybenzoate",
+   "synonyms": [
+    "E219",
+    "sodium methylparaben"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E220": {
+   "e_number": "E220",
+   "name": "Sulphur dioxide",
+   "synonyms": [
+    "E220",
+    "Sulfur dioxide"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sulfur_dioxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E221": {
+   "e_number": "E221",
+   "name": "Sodium sulphite",
+   "synonyms": [
+    "E221",
+    "Sodium sulfite"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_sulfite",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E222": {
+   "e_number": "E222",
+   "name": "Sodium bisulphite",
+   "synonyms": [
+    "E222",
+    "Sodium bisulfite"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_bisulfite",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E223": {
+   "e_number": "E223",
+   "name": "Sodium metabisulphite",
+   "synonyms": [
+    "E223",
+    "Pyrosulphite",
+    "Sodium metabisulfite",
+    "Pyrosulfite"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_metabisulfite",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E224": {
+   "e_number": "E224",
+   "name": "Potassium metabisulphite",
+   "synonyms": [
+    "E224",
+    "Potassium metabisulfite"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_metabisulfite",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E225": {
+   "e_number": "E225",
+   "name": "Calcium Disulphite",
+   "synonyms": [
+    "E225",
+    "Calcium Disulfite",
+    "Calcium Pyrosulphite",
+    "Calcium Pyrosulfite",
+    "Potassium sulfite",
+    "Potassium sulphite"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E226": {
+   "e_number": "E226",
+   "name": "Calcium sulphite",
+   "synonyms": [
+    "E226",
+    "Calcium sulfite"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E227": {
+   "e_number": "E227",
+   "name": "Calcium bisulphite",
+   "synonyms": [
+    "E227",
+    "Calcium bisulfite"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E228": {
+   "e_number": "E228",
+   "name": "Potassium bisulphite",
+   "synonyms": [
+    "E228",
+    "Potassium bisulfite"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E230": {
+   "e_number": "E230",
+   "name": "Biphenyl",
+   "synonyms": [
+    "E230",
+    "diphenyl",
+    "(C6H5)2"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E231": {
+   "e_number": "E231",
+   "name": "Orthophenyl phenol",
+   "synonyms": [
+    "E231",
+    "2-hydroxybiphenyl"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E232": {
+   "e_number": "E232",
+   "name": "Sodium orthophenyl phenol",
+   "synonyms": [
+    "E232"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E233": {
+   "e_number": "E233",
+   "name": "Thiabendazole",
+   "synonyms": [
+    "E233"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E234": {
+   "e_number": "E234",
+   "name": "Nisin",
+   "synonyms": [
+    "E234"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E235": {
+   "e_number": "E235",
+   "name": "Natamycin",
+   "synonyms": [
+    "E235",
+    "Pimaracin"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Natamycin",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E236": {
+   "e_number": "E236",
+   "name": "Formic acid",
+   "synonyms": [
+    "E236",
+    "methanoic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E237": {
+   "e_number": "E237",
+   "name": "Sodium formiate",
+   "synonyms": [
+    "E237",
+    "Sodium formate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E238": {
+   "e_number": "E238",
+   "name": "Calcium formiate",
+   "synonyms": [
+    "E238",
+    "calcium formate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E239": {
+   "e_number": "E239",
+   "name": "Hexamethylene tetramine",
+   "synonyms": [
+    "E239",
+    "Hexamine",
+    "hexamethylenetetramine"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E240": {
+   "e_number": "E240",
+   "name": "Formaldehyde",
+   "synonyms": [
+    "E240",
+    "methanal"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E241": {
+   "e_number": "E241",
+   "name": "Gum Guaicum",
+   "synonyms": [
+    "E241"
+   ],
+   "category": null,
+   "wikipedia": "Gum_guaicum",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E242": {
+   "e_number": "E242",
+   "name": "Dimethyl dicarbonate",
+   "synonyms": [
+    "E242",
+    "DMDC",
+    "methoxycarbonyl methyl carbonate",
+    "dicarbonic acid dimethyl ester",
+    "Velcorin"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Dimethyl_dicarbonate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E243": {
+   "e_number": "E243",
+   "name": "Ethyl lauroyl arginate",
+   "synonyms": [
+    "E243"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E246": {
+   "e_number": "E246",
+   "name": "Glycolipids",
+   "synonyms": [
+    "E246"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E249": {
+   "e_number": "E249",
+   "name": "Potassium nitrite",
+   "synonyms": [
+    "E249"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E250": {
+   "e_number": "E250",
+   "name": "Sodium nitrite",
+   "synonyms": [
+    "E250",
+    "NaNO2"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_nitrite",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E251": {
+   "e_number": "E251",
+   "name": "Sodium nitrate",
+   "synonyms": [
+    "E251"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_nitrate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E252": {
+   "e_number": "E252",
+   "name": "Potassium nitrate",
+   "synonyms": [
+    "E252"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_nitrate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E260": {
+   "e_number": "E260",
+   "name": "Acetic acid",
+   "synonyms": [
+    "E260",
+    "ethanoic acid"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Acetic_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E261": {
+   "e_number": "E261",
+   "name": "E261(ii)",
+   "synonyms": [
+    "Potassium diacetate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E262": {
+   "e_number": "E262",
+   "name": "E262(ii)",
+   "synonyms": [
+    "Sodium diacetate"
+   ],
+   "category": "preservative,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_diacetate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E263": {
+   "e_number": "E263",
+   "name": "Calcium acetate",
+   "synonyms": [
+    "E263"
+   ],
+   "category": "preservative,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_acetate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E264": {
+   "e_number": "E264",
+   "name": "Ammonium acetate",
+   "synonyms": [
+    "E264"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E265": {
+   "e_number": "E265",
+   "name": "Dehydroacetic acid",
+   "synonyms": [
+    "E265"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E266": {
+   "e_number": "E266",
+   "name": "Sodium dehydroacetate",
+   "synonyms": [
+    "E266"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E267": {
+   "e_number": "E267",
+   "name": "Buffered vinegar",
+   "synonyms": [
+    "E267"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E270": {
+   "e_number": "E270",
+   "name": "Lactic acid",
+   "synonyms": [
+    "E270",
+    "milk acid",
+    "2-Hydroxypropanoic acid"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Lactic_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E280": {
+   "e_number": "E280",
+   "name": "Propionic acid",
+   "synonyms": [
+    "E280",
+    "Propanoic acid",
+    "CH3CH2COOH"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E281": {
+   "e_number": "E281",
+   "name": "Sodium propionate",
+   "synonyms": [
+    "E281"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_propionate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E282": {
+   "e_number": "E282",
+   "name": "calcium propionate",
+   "synonyms": [
+    "E282",
+    "calcium propanoate",
+    "cal. pro.",
+    "cal.pro."
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_propanoate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E283": {
+   "e_number": "E283",
+   "name": "Potassium propionate",
+   "synonyms": [
+    "E283",
+    "Potassium propanoate"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E284": {
+   "e_number": "E284",
+   "name": "Boric acid",
+   "synonyms": [
+    "E284",
+    "Boracic acid",
+    "Orthoboric acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E285": {
+   "e_number": "E285",
+   "name": "Sodium tetraborate (borax)",
+   "synonyms": [
+    "E285",
+    "borax",
+    "sodium borate",
+    "sodium tetraborate",
+    "disodium tetraborate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E290": {
+   "e_number": "E290",
+   "name": "Carbon dioxide",
+   "synonyms": [
+    "E290",
+    "Carbonic acid gas"
+   ],
+   "category": "preservative,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E296": {
+   "e_number": "E296",
+   "name": "Malic acid",
+   "synonyms": [
+    "E296",
+    "hydroxybutanedioic acid",
+    "l-malic acid"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Malic_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E297": {
+   "e_number": "E297",
+   "name": "Fumaric acid",
+   "synonyms": [
+    "E297",
+    "trans-Butenedioic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E300": {
+   "e_number": "E300",
+   "name": "Ascorbic acid",
+   "synonyms": [
+    "E300",
+    "l-ascorbic acid",
+    "Synonyms L-xylo-Ascorbic acid"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E301": {
+   "e_number": "E301",
+   "name": "Sodium ascorbate",
+   "synonyms": [
+    "E301",
+    "Sodium L-ascorbate"
+   ],
+   "category": "antioxidant",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_ascorbate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E302": {
+   "e_number": "E302",
+   "name": "Calcium ascorbate",
+   "synonyms": [
+    "E302"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E303": {
+   "e_number": "E303",
+   "name": "Potassium ascorbate",
+   "synonyms": [
+    "E303"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E304": {
+   "e_number": "E304",
+   "name": "E304(ii)",
+   "synonyms": [
+    "Ascorbyl stearate",
+    "E305"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E306": {
+   "e_number": "E306",
+   "name": "Tocopherol-rich extract",
+   "synonyms": [
+    "E306",
+    "Tocopherols",
+    "natural tocopherols",
+    "mixed tocopherols",
+    "natural mixed tocopherols"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Vitamin_E",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E307a": {
+   "e_number": "E307a",
+   "name": "D-Alpha-tocopherol",
+   "synonyms": [
+    "E307a"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E307b": {
+   "e_number": "E307b",
+   "name": "concentrated tocopherol",
+   "synonyms": [
+    "E307b"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E307c": {
+   "e_number": "E307c",
+   "name": "DL-Alpha-tocopherol",
+   "synonyms": [
+    "E307c"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E308": {
+   "e_number": "E308",
+   "name": "Gamme-tocopherol",
+   "synonyms": [
+    "E308",
+    "gamma-Tocopherol"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E309": {
+   "e_number": "E309",
+   "name": "Delta-tocopherol",
+   "synonyms": [
+    "E309",
+    "δ-tocopherol"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E307": {
+   "e_number": "E307",
+   "name": "Alpha-tocopherol",
+   "synonyms": [
+    "E307"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E310": {
+   "e_number": "E310",
+   "name": "Propyl gallate",
+   "synonyms": [
+    "E310",
+    "Propyl ester of gallic acid"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E311": {
+   "e_number": "E311",
+   "name": "Octyl gallate",
+   "synonyms": [
+    "E311",
+    "Octyl ester of gallic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E312": {
+   "e_number": "E312",
+   "name": "Dodecyl gallate",
+   "synonyms": [
+    "E312"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E313": {
+   "e_number": "E313",
+   "name": "Ethyl gallate",
+   "synonyms": [
+    "E313"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E314": {
+   "e_number": "E314",
+   "name": "Guaiacum",
+   "synonyms": [
+    "E314"
+   ],
+   "category": "antioxidant",
+   "wikipedia": "Gum_guaicum",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E315": {
+   "e_number": "E315",
+   "name": "Erythorbic acid",
+   "synonyms": [
+    "E315",
+    "Isoascorbic acid"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E316": {
+   "e_number": "E316",
+   "name": "sodium erythorbate",
+   "synonyms": [
+    "E316"
+   ],
+   "category": "antioxidant",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_erythorbate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E317": {
+   "e_number": "E317",
+   "name": "Erythorbin acid",
+   "synonyms": [
+    "E317"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E318": {
+   "e_number": "E318",
+   "name": "Calcium erythorbin",
+   "synonyms": [
+    "E318"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E319": {
+   "e_number": "E319",
+   "name": "Tertiary-butylhydroquinone (tbhq)",
+   "synonyms": [
+    "E319",
+    "Tert-butyl-1\\",
+    "4-benzenediol",
+    "Butylhydroxinon",
+    "TBHQ",
+    "Tert-Butylhydroquinone",
+    "tertiary butylhydroquinone"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E320": {
+   "e_number": "E320",
+   "name": "Butylated hydroxyanisole (bha)",
+   "synonyms": [
+    "E320",
+    "Butylated hydroxyanisole",
+    "BHA"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E321": {
+   "e_number": "E321",
+   "name": "Butylated hydroxytoluene",
+   "synonyms": [
+    "E321",
+    "BHT",
+    "2\\",
+    "6-Ditertiary-butyl-p-cresol",
+    "bht added to preserve freshness"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E322": {
+   "e_number": "E322",
+   "name": "E322(iii)",
+   "synonyms": [
+    "Lecithin\\",
+    "hydroxylated"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E322a": {
+   "e_number": "E322a",
+   "name": "Oat lecithin",
+   "synonyms": [
+    "E322a"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E323": {
+   "e_number": "E323",
+   "name": "Anoxomer",
+   "synonyms": [
+    "E323"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E324": {
+   "e_number": "E324",
+   "name": "Ethoxyquin",
+   "synonyms": [
+    "E324"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E325": {
+   "e_number": "E325",
+   "name": "sodium lactate",
+   "synonyms": [
+    "E325"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_lactate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E326": {
+   "e_number": "E326",
+   "name": "potassium lactate",
+   "synonyms": [
+    "E326"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_lactate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E327": {
+   "e_number": "E327",
+   "name": "calcium lactate",
+   "synonyms": [
+    "E327"
+   ],
+   "category": "thickener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_lactate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E328": {
+   "e_number": "E328",
+   "name": "ammonium lactate",
+   "synonyms": [
+    "E328"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E329": {
+   "e_number": "E329",
+   "name": "Magnesium lactate",
+   "synonyms": [
+    "E329"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E330": {
+   "e_number": "E330",
+   "name": "Citric acid",
+   "synonyms": [
+    "E330"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Citric_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E331": {
+   "e_number": "E331",
+   "name": "E331(iii)",
+   "synonyms": [
+    "Trisodium citrate",
+    "tri sodium citrate",
+    "tri-sodium citrate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E332": {
+   "e_number": "E332",
+   "name": "E332(ii)",
+   "synonyms": [
+    "Tripotassium citrate",
+    "tri-potassium citrate",
+    "tri potassium citrate",
+    "potassium citrate"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_citrate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E333": {
+   "e_number": "E333",
+   "name": "E333(iii)",
+   "synonyms": [
+    "Tricalcium citrate",
+    "tri-calciumcitrate"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E334": {
+   "e_number": "E334",
+   "name": "L(+)-tartaric acid",
+   "synonyms": [
+    "E334",
+    "tartaric acid",
+    "2\\",
+    "3-dihydroxybutanedioic acid",
+    "2\\",
+    "3-dihydroxysuccinic acid",
+    "threaric acid",
+    "racemic acid"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tartaric_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E335": {
+   "e_number": "E335",
+   "name": "E335(ii)",
+   "synonyms": [
+    "Disodium tartrate"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E336": {
+   "e_number": "E336",
+   "name": "E336(ii)",
+   "synonyms": [
+    "Dipotassium tartrate",
+    "dipotassic tartrate",
+    "Potassium tartrate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_tartrate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E337": {
+   "e_number": "E337",
+   "name": "Potassium sodium tartrate",
+   "synonyms": [
+    "E337"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E338": {
+   "e_number": "E338",
+   "name": "Phosphoric acid",
+   "synonyms": [
+    "E338",
+    "Orthophosphoric acid",
+    "phosphoric(V) acid"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Phosphoric_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E339": {
+   "e_number": "E339",
+   "name": "E339(iii)",
+   "synonyms": [
+    "Trisodium phosphate",
+    "Tribasic sodium phosphate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Trisodium_phosphate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E340": {
+   "e_number": "E340",
+   "name": "E340(iii)",
+   "synonyms": [
+    "Tripotassium phosphate",
+    "tripotassium phosphate",
+    "E340iii",
+    "E 340iii",
+    "E340 iii",
+    "E-340iii",
+    "Tribasic potassium phosphate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tripotassium_phosphate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E341": {
+   "e_number": "E341",
+   "name": "E341(iii)",
+   "synonyms": [
+    "Tricalcium phosphate",
+    "Tricalciumphosphate",
+    "tri-calcium phosphate",
+    "tricalcium phosphate",
+    "E341iii",
+    "E 341iii",
+    "E-341iii",
+    "E341 iii"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tricalcium_phosphate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E342": {
+   "e_number": "E342",
+   "name": "E342(ii)",
+   "synonyms": [
+    "Diammonium hydrogen phosphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E343": {
+   "e_number": "E343",
+   "name": "E343(iii)",
+   "synonyms": [
+    "Trimagnesium phosphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E344": {
+   "e_number": "E344",
+   "name": "Lecithin citrate",
+   "synonyms": [
+    "E344"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E345": {
+   "e_number": "E345",
+   "name": "Magnesium citrate",
+   "synonyms": [
+    "E345"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E349": {
+   "e_number": "E349",
+   "name": "ammonium malate",
+   "synonyms": [
+    "E349"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E350": {
+   "e_number": "E350",
+   "name": "E350(ii)",
+   "synonyms": [
+    "Sodium hydrogen malate"
+   ],
+   "category": "humectant",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E351": {
+   "e_number": "E351",
+   "name": "E351(ii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E352": {
+   "e_number": "E352",
+   "name": "E352(ii)",
+   "synonyms": [
+    "Calcium hydrogen malate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E353": {
+   "e_number": "E353",
+   "name": "Metatartaric acid",
+   "synonyms": [
+    "E353"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E354": {
+   "e_number": "E354",
+   "name": "Calcium tartrate",
+   "synonyms": [
+    "E354"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E355": {
+   "e_number": "E355",
+   "name": "Adipic acid",
+   "synonyms": [
+    "E355",
+    "Hexanedioic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E356": {
+   "e_number": "E356",
+   "name": "Sodium adipate",
+   "synonyms": [
+    "E356"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E357": {
+   "e_number": "E357",
+   "name": "Potassium adipate",
+   "synonyms": [
+    "E357"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E359": {
+   "e_number": "E359",
+   "name": "ammonium adipate",
+   "synonyms": [
+    "E359"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E363": {
+   "e_number": "E363",
+   "name": "Succinic acid",
+   "synonyms": [
+    "E363",
+    "Asuccin",
+    "Amber acid",
+    "1/2-Ethanedicarboxylic acid",
+    "Butanedioic acid",
+    "Bernsteinsaeure",
+    "Ethylenesuccinic acid",
+    "Spirit of amber"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E364": {
+   "e_number": "E364",
+   "name": "Sodium succinates",
+   "synonyms": [
+    "E364"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E365": {
+   "e_number": "E365",
+   "name": "Sodium fumarate",
+   "synonyms": [
+    "E365"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E366": {
+   "e_number": "E366",
+   "name": "Potassium fumarate",
+   "synonyms": [
+    "E366"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E367": {
+   "e_number": "E367",
+   "name": "Calcium fumarate",
+   "synonyms": [
+    "E367"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E368": {
+   "e_number": "E368",
+   "name": "ammonium fumarate",
+   "synonyms": [
+    "E368"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E370": {
+   "e_number": "E370",
+   "name": "1\\",
+   "synonyms": [
+    "E370",
+    "4-Heptonolactone"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E375": {
+   "e_number": "E375",
+   "name": "Nicotinic acid",
+   "synonyms": [
+    "E375",
+    "Niacin",
+    "Nicotinamide"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E380": {
+   "e_number": "E380",
+   "name": "Triammonium citrate",
+   "synonyms": [
+    "E380"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E381": {
+   "e_number": "E381",
+   "name": "ferric ammonium citrate",
+   "synonyms": [
+    "E381",
+    "ammonium ferric citrate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E383": {
+   "e_number": "E383",
+   "name": "calcium glycerophosphate",
+   "synonyms": [
+    "E383"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_glycerylphosphate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E384": {
+   "e_number": "E384",
+   "name": "Isopropyl citrates",
+   "synonyms": [
+    "E384"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E385": {
+   "e_number": "E385",
+   "name": "Calcium disodium ethylenediaminetetraacetate",
+   "synonyms": [
+    "E385",
+    "Calcium disodium EDTA",
+    "Calcium disodium ethylene diamine tetra-acetate",
+    "calcium disodium EDTA",
+    "calcium-dinatrium-EDTA",
+    "E-385",
+    "E 385"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Ethylenediaminetetraacetic_acid",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E388": {
+   "e_number": "E388",
+   "name": "Thiodipropionic acid",
+   "synonyms": [
+    "E388"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E391": {
+   "e_number": "E391",
+   "name": "Phytic acid",
+   "synonyms": [
+    "E391"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E392": {
+   "e_number": "E392",
+   "name": "Extracts of rosemary",
+   "synonyms": [
+    "E392",
+    "rosemary extract"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E399": {
+   "e_number": "E399",
+   "name": "Calcium lactobionate",
+   "synonyms": [
+    "E399"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E400": {
+   "e_number": "E400",
+   "name": "Alginic acid",
+   "synonyms": [
+    "E400"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E401": {
+   "e_number": "E401",
+   "name": "sodium alginate",
+   "synonyms": [
+    "E401"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E402": {
+   "e_number": "E402",
+   "name": "Potassium alginate",
+   "synonyms": [
+    "E402"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E403": {
+   "e_number": "E403",
+   "name": "Ammonium alginate",
+   "synonyms": [
+    "E403"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E404": {
+   "e_number": "E404",
+   "name": "Calcium alginate",
+   "synonyms": [
+    "E404"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E405": {
+   "e_number": "E405",
+   "name": "Propane-1\\",
+   "synonyms": [
+    "E405",
+    "2-diol alginate",
+    "Propylene glycol alginate"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E406": {
+   "e_number": "E406",
+   "name": "Agar",
+   "synonyms": [
+    "E406",
+    "Gelose",
+    "Kanten",
+    "Bengal",
+    "Ceylon",
+    "Chinese or Japanese isinglass",
+    "agar-agar",
+    "agar agar"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Agar",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E407": {
+   "e_number": "E407",
+   "name": "Carrageenan",
+   "synonyms": [
+    "E407",
+    "e407 stabilizer"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Carrageenan",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E407a": {
+   "e_number": "E407a",
+   "name": "Processed eucheuma seaweed",
+   "synonyms": [
+    "E407a"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E408": {
+   "e_number": "E408",
+   "name": "Bakers yeast glycan",
+   "synonyms": [
+    "E408"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E409": {
+   "e_number": "E409",
+   "name": "Arabinogalactan",
+   "synonyms": [
+    "E409"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E410": {
+   "e_number": "E410",
+   "name": "Locust bean gum",
+   "synonyms": [
+    "E410",
+    "Carob bean gum",
+    "Carob gum",
+    "garrofin gum",
+    "peruvian carob gum"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E411": {
+   "e_number": "E411",
+   "name": "E411 food additive",
+   "synonyms": [
+    "E411"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E412": {
+   "e_number": "E412",
+   "name": "Guar gum",
+   "synonyms": [
+    "E412",
+    "Gum cyamopsis",
+    "guar flour"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E413": {
+   "e_number": "E413",
+   "name": "Tragacanth",
+   "synonyms": [
+    "E413",
+    "Tragacanth gum"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E414": {
+   "e_number": "E414",
+   "name": "Acacia gum",
+   "synonyms": [
+    "E414",
+    "gum arabic",
+    "gum acacia",
+    "arabic gum",
+    "Gum arabic",
+    "E-414",
+    "E 414",
+    "INS414"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Gum_arabic",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E414a": {
+   "e_number": "E414a",
+   "name": "E414a food additive",
+   "synonyms": [
+    "E414a"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E415": {
+   "e_number": "E415",
+   "name": "Xanthan gum",
+   "synonyms": [
+    "E415",
+    "xanthan",
+    "E-415",
+    "e 415"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Xanthan_gum",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E416": {
+   "e_number": "E416",
+   "name": "Karaya-gum",
+   "synonyms": [
+    "E416",
+    "Katilo",
+    "Kadaya",
+    "Gum sterculia",
+    "Sterculia",
+    "Karaya",
+    "gum karaya",
+    "Kullo"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E417": {
+   "e_number": "E417",
+   "name": "Tara gum",
+   "synonyms": [
+    "E417"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tara_spinosa#Uses",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E418": {
+   "e_number": "E418",
+   "name": "E418(ii)",
+   "synonyms": [
+    "Low-acyl clarified gellan gum"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E419": {
+   "e_number": "E419",
+   "name": "Gum ghatti",
+   "synonyms": [
+    "E419"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E420": {
+   "e_number": "E420",
+   "name": "E420(ii)",
+   "synonyms": [
+    "Sorbitol syrup"
+   ],
+   "category": "humectant,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E421": {
+   "e_number": "E421",
+   "name": "Mannitol",
+   "synonyms": [
+    "E421"
+   ],
+   "category": "humectant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mannitol",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E422": {
+   "e_number": "E422",
+   "name": "Glycerol",
+   "synonyms": [
+    "E422",
+    "Glycerin",
+    "Glycerine",
+    "vegetable glycerine",
+    "vegetable glycerin"
+   ],
+   "category": "humectant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Glycerol",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E424": {
+   "e_number": "E424",
+   "name": "Curdlan",
+   "synonyms": [
+    "E424"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E425": {
+   "e_number": "E425",
+   "name": "E425(ii)",
+   "synonyms": [
+    "Konjac glucomannan"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E426": {
+   "e_number": "E426",
+   "name": "Soybean hemicellulose",
+   "synonyms": [
+    "E426"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E427": {
+   "e_number": "E427",
+   "name": "Cassia gum",
+   "synonyms": [
+    "E427"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E428": {
+   "e_number": "E428",
+   "name": "Gelatine",
+   "synonyms": [
+    "E428",
+    "gelatin"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E429": {
+   "e_number": "E429",
+   "name": "peptone",
+   "synonyms": [
+    "E429",
+    "tryptone"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E430": {
+   "e_number": "E430",
+   "name": "Polyoxyethylene (8) stearate",
+   "synonyms": [
+    "E430"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E431": {
+   "e_number": "E431",
+   "name": "Polyoxyethylene (40) stearate",
+   "synonyms": [
+    "E431",
+    "Polyoxyl (40) stearate"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E432": {
+   "e_number": "E432",
+   "name": "Polyoxyethylene sorbitan monolaurate",
+   "synonyms": [
+    "E432",
+    "Polysorbate 20",
+    "Alkest TW 20",
+    "Tween 20",
+    "PEG(20)sorbitan monolaurate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E433": {
+   "e_number": "E433",
+   "name": "Polyoxyethylene sorbitan monooleate",
+   "synonyms": [
+    "E433",
+    "Polysorbate 80"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E434": {
+   "e_number": "E434",
+   "name": "Polyoxyethylene sorbitan monopalmitate",
+   "synonyms": [
+    "E434",
+    "Polysorbate 40"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E435": {
+   "e_number": "E435",
+   "name": "Polyoxyethylene sorbitan monostearate",
+   "synonyms": [
+    "E435",
+    "Polysorbate 60"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E436": {
+   "e_number": "E436",
+   "name": "Polyoxyethylene sorbitan tristearate",
+   "synonyms": [
+    "E436",
+    "Polysorbate 65"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E440a": {
+   "e_number": "E440a",
+   "name": "E440a(iv)",
+   "synonyms": [
+    "Ammonium Pectate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E440b": {
+   "e_number": "E440b",
+   "name": "E440b",
+   "synonyms": [],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E440": {
+   "e_number": "E440",
+   "name": "E440(ii)",
+   "synonyms": [
+    "Amidated pectin",
+    "pectin amide"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E441": {
+   "e_number": "E441",
+   "name": "Superglycerinated hydrogenated rapeseed oil",
+   "synonyms": [
+    "E441",
+    "Hydrogenated rapeseed oil superglycerinated",
+    "Superglycerinated fully hydrogenated rapeseed oil"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E442": {
+   "e_number": "E442",
+   "name": "Ammonium phosphatides",
+   "synonyms": [
+    "E442",
+    "Mixed ammonium salts of phosphorylated glycerides",
+    "Emulsifier YN",
+    "Ammonium phosphatide"
+   ],
+   "category": "emulsifier",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mixed_ammonium_salts_of_phosphorylated_glycerides",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E443": {
+   "e_number": "E443",
+   "name": "Brominated vegetable oil",
+   "synonyms": [
+    "E443"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E444": {
+   "e_number": "E444",
+   "name": "Sucrose acetate isobutyrate",
+   "synonyms": [
+    "E444"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E445": {
+   "e_number": "E445",
+   "name": "E445(iii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E446": {
+   "e_number": "E446",
+   "name": "Succistearin",
+   "synonyms": [
+    "E446"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E540": {
+   "e_number": "E540",
+   "name": "E540",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E541": {
+   "e_number": "E541",
+   "name": "E541(ii)",
+   "synonyms": [
+    "Alkaline sodium aluminium phosphate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E542": {
+   "e_number": "E542",
+   "name": "Bone phosphate",
+   "synonyms": [
+    "E542",
+    "Bone phosphate (Essentiale Calcium Phosphate\\",
+    "Tribasic)"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E543": {
+   "e_number": "E543",
+   "name": "E543 food additive",
+   "synonyms": [
+    "E543"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E544": {
+   "e_number": "E544",
+   "name": "E544",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E545": {
+   "e_number": "E545",
+   "name": "E545",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E546": {
+   "e_number": "E546",
+   "name": "Magnesium pyrophosphate",
+   "synonyms": [
+    "E546"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E550": {
+   "e_number": "E550",
+   "name": "E550(ii)",
+   "synonyms": [
+    "Sodium metasilicate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E450": {
+   "e_number": "E450",
+   "name": "E450(ix)",
+   "synonyms": [
+    "Magnesium dihydrogen diphosphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E451": {
+   "e_number": "E451",
+   "name": "E451(iii)",
+   "synonyms": [
+    "Sodium potassium triphosphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E452": {
+   "e_number": "E452",
+   "name": "E452(vi)",
+   "synonyms": [
+    "Sodium tripolyphosphate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E457": {
+   "e_number": "E457",
+   "name": "Alpha-Cyclodextrine",
+   "synonyms": [
+    "E457"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E458": {
+   "e_number": "E458",
+   "name": "Gamma-Cyclodextrine",
+   "synonyms": [
+    "E458"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E459": {
+   "e_number": "E459",
+   "name": "Beta-cyclodextrine",
+   "synonyms": [
+    "E459"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E460": {
+   "e_number": "E460",
+   "name": "E460(ii)",
+   "synonyms": [
+    "Powdered cellulose",
+    "Purified cellulose"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E461": {
+   "e_number": "E461",
+   "name": "methyl cellulose",
+   "synonyms": [
+    "E461",
+    "methylcellulose"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Methyl_cellulose",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E462": {
+   "e_number": "E462",
+   "name": "Ethyl cellulose",
+   "synonyms": [
+    "E462",
+    "Ethylcellulose"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E463": {
+   "e_number": "E463",
+   "name": "Hydroxypropyl cellulose",
+   "synonyms": [
+    "E463",
+    "Hydroxypropylcellulose"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E464": {
+   "e_number": "E464",
+   "name": "Hydroxypropyl methyl cellulose",
+   "synonyms": [
+    "E464",
+    "hypromellose",
+    "hydroxypropyl methylcellulose",
+    "HPMC",
+    "hydroxypropylmethylcellulose",
+    "hydroxy propyl methyl cellulose"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Hypromellose",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E465": {
+   "e_number": "E465",
+   "name": "Ethyl methyl cellulose",
+   "synonyms": [
+    "E465",
+    "Ethylmethylcellulose"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E466": {
+   "e_number": "E466",
+   "name": "Sodium carboxy methyl cellulose",
+   "synonyms": [
+    "E466",
+    "sodium carboxymethylcellulose",
+    "carboxy methyl cellulose",
+    "Carboxymethylcellulose",
+    "cellulose gum",
+    "carboxymethyl cellulose",
+    "CMC",
+    "NaCMC"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Carboxymethyl_cellulose",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E467": {
+   "e_number": "E467",
+   "name": "Ethulose",
+   "synonyms": [
+    "E467"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E468": {
+   "e_number": "E468",
+   "name": "Cross-linked sodium carboxymethylcellulose",
+   "synonyms": [
+    "E468",
+    "cross-linked cellulose gum",
+    "Crosslinked sodium carboxy methyl cellulose"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E469": {
+   "e_number": "E469",
+   "name": "Enzymatically hydrolysed carboxymethylcellulose",
+   "synonyms": [
+    "E469",
+    "enzymatically hydrolised cellulose gum"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E470": {
+   "e_number": "E470",
+   "name": "E470(iii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E470a": {
+   "e_number": "E470a",
+   "name": "E470a(iii)",
+   "synonyms": [
+    "Calcium salts of fatty acids"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E470b": {
+   "e_number": "E470b",
+   "name": "Magnesium salts of fatty acids",
+   "synonyms": [
+    "E470b"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E471": {
+   "e_number": "E471",
+   "name": "Mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E471",
+    "Glyceryl monostearate",
+    "Glyceryl monopalmitate",
+    "Glyceryl monooleate",
+    "Monostearin",
+    "Monopalmitin",
+    "Monoolein",
+    "Mono and diglycerides"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mono-_and_diglycerides_of_fatty_acids",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472": {
+   "e_number": "E472",
+   "name": "acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472a": {
+   "e_number": "E472a",
+   "name": "Acetic acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472a"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472b": {
+   "e_number": "E472b",
+   "name": "Lactic acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472b"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472c": {
+   "e_number": "E472c",
+   "name": "Citric acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472c"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472d": {
+   "e_number": "E472d",
+   "name": "Tartaric acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472d"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472e": {
+   "e_number": "E472e",
+   "name": "Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472e",
+    "Mono- and diacetyl tartaric acid esters of mono- and diglycerides of fatty acids",
+    "DATEM",
+    "Mono- and diacetyltartaric esters of mono- and diglycerides of fatty acids",
+    "emulsifier E472e"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472f": {
+   "e_number": "E472f",
+   "name": "Mixed acetic and tartaric acid esters of mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E472f"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E472g": {
+   "e_number": "E472g",
+   "name": "Succinylated monoglycerides",
+   "synonyms": [
+    "E472g"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E473": {
+   "e_number": "E473",
+   "name": "Sucrose esters of fatty acids",
+   "synonyms": [
+    "E473",
+    "Sucroesters",
+    "sugar ester",
+    "sucrose esters"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sucrose_esters",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E473a": {
+   "e_number": "E473a",
+   "name": "Oligoesters of sucrose type I",
+   "synonyms": [
+    "E473a",
+    "Oligoesters of sucrose type II",
+    "Oligoesters of sucrose",
+    "Oligoesters of sucrose"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E474": {
+   "e_number": "E474",
+   "name": "Sucroglycerides",
+   "synonyms": [
+    "E474",
+    "Sucroglyceride"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E475": {
+   "e_number": "E475",
+   "name": "Polyglycerol esters of fatty acids",
+   "synonyms": [
+    "E475",
+    "Polyglycerol fatty acid esters"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E476": {
+   "e_number": "E476",
+   "name": "Polyglycerol polyricinoleate",
+   "synonyms": [
+    "E476",
+    "PGPR"
+   ],
+   "category": "emulsifier",
+   "wikipedia": "https://en.wikipedia.org/wiki/Polyglycerol_polyricinoleate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E477": {
+   "e_number": "E477",
+   "name": "Propane-1\\",
+   "synonyms": [
+    "E477",
+    "2-diol esters of fatty acids",
+    "2-diol esters of fatty acids"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E478": {
+   "e_number": "E478",
+   "name": "Lactylated fatty acid esters of glycerol and propane-1",
+   "synonyms": [
+    "E478"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E479b": {
+   "e_number": "E479b",
+   "name": "Thermally oxidised soya bean oil interacted with mono- and diglycerides of fatty acids",
+   "synonyms": [
+    "E479b",
+    "Thermally oxidised soya bean oil interacted with mono­ and diglycerides of fatty acids"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E481": {
+   "e_number": "E481",
+   "name": "E481(ii)",
+   "synonyms": [
+    "Sodium oleyl lactylate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E482": {
+   "e_number": "E482",
+   "name": "E482(ii)",
+   "synonyms": [
+    "Calcium oleyl lactylate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E483": {
+   "e_number": "E483",
+   "name": "Stearyl tartrate",
+   "synonyms": [
+    "E483",
+    "Stearyl palmityl tartrate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E484": {
+   "e_number": "E484",
+   "name": "Stearyl citrate",
+   "synonyms": [
+    "E484"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E485": {
+   "e_number": "E485",
+   "name": "Sodium stearoyl fumarate",
+   "synonyms": [
+    "E485"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E486": {
+   "e_number": "E486",
+   "name": "Calcium stearoyl fumarate",
+   "synonyms": [
+    "E486"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E487": {
+   "e_number": "E487",
+   "name": "sodium dodecyl sulfate",
+   "synonyms": [
+    "E487",
+    "sodium laurilsulfate",
+    "sodium lauryl sulfate",
+    "NaDS"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E488": {
+   "e_number": "E488",
+   "name": "Ethoxylated Mono- and Di-Glycerides",
+   "synonyms": [
+    "E488"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E489": {
+   "e_number": "E489",
+   "name": "Methyl glucoside-coconut oil ester",
+   "synonyms": [
+    "E489"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E490": {
+   "e_number": "E490",
+   "name": "E490",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Propylene_glycol",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E491": {
+   "e_number": "E491",
+   "name": "Sorbitan monostearate",
+   "synonyms": [
+    "E491"
+   ],
+   "category": "emulsifier",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sorbitan_monostearate",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E492": {
+   "e_number": "E492",
+   "name": "Sorbitan tristearate",
+   "synonyms": [
+    "E492"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E493": {
+   "e_number": "E493",
+   "name": "Sorbitan monolaurate",
+   "synonyms": [
+    "E493"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E494": {
+   "e_number": "E494",
+   "name": "Sorbitan monooleate",
+   "synonyms": [
+    "E494"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E495": {
+   "e_number": "E495",
+   "name": "Sorbitan monopalmitate",
+   "synonyms": [
+    "E495"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E496": {
+   "e_number": "E496",
+   "name": "Sorbitan trioleate",
+   "synonyms": [
+    "E496"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E500": {
+   "e_number": "E500",
+   "name": "E500(iii)",
+   "synonyms": [
+    "Sodium sesquicarbonate"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E501": {
+   "e_number": "E501",
+   "name": "E501(ii)",
+   "synonyms": [
+    "Potassium hydrogen carbonate",
+    "Potassium bicarbonate"
+   ],
+   "category": "stabiliser",
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_bicarbonate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E502": {
+   "e_number": "E502",
+   "name": "Carbonates",
+   "synonyms": [
+    "E502"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E503": {
+   "e_number": "E503",
+   "name": "E503(ii)",
+   "synonyms": [
+    "Ammonium hydrogen carbonate",
+    "Baker's ammonia",
+    "Sal volatile",
+    "Salt of hartshorn",
+    "Ammonium bicarbonate",
+    "ammonium acid carbonate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Ammonium_bicarbonate",
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E504": {
+   "e_number": "E504",
+   "name": "E504(ii)",
+   "synonyms": [
+    "Magnesium hydroxide carbonate"
+   ],
+   "category": "carrier",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E505": {
+   "e_number": "E505",
+   "name": "Ferrous carbonate",
+   "synonyms": [
+    "E505"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E507": {
+   "e_number": "E507",
+   "name": "Hydrochloric acid",
+   "synonyms": [
+    "E507",
+    "Hydrogen chloride"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E508": {
+   "e_number": "E508",
+   "name": "Potassium chloride",
+   "synonyms": [
+    "E508",
+    "Sylvine"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E509": {
+   "e_number": "E509",
+   "name": "Calcium chloride",
+   "synonyms": [
+    "E509"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_chloride",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E510": {
+   "e_number": "E510",
+   "name": "ammonium chloride",
+   "synonyms": [
+    "E510",
+    "ammonia solution",
+    "salmiac"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Ammonium_chloride",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E511": {
+   "e_number": "E511",
+   "name": "Magnesium chloride",
+   "synonyms": [
+    "E511"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E512": {
+   "e_number": "E512",
+   "name": "Stannous chloride",
+   "synonyms": [
+    "E512",
+    "Tin chloride",
+    "Tin(II) chloride"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E513": {
+   "e_number": "E513",
+   "name": "Sulphuric acid",
+   "synonyms": [
+    "E513",
+    "Oil of vitriol",
+    "sulfuric acid",
+    "H2SO4"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E514": {
+   "e_number": "E514",
+   "name": "E514(ii)",
+   "synonyms": [
+    "Sodium hydrogen sulphate",
+    "Acid sodium sulphate",
+    "Sodium bisulphate",
+    "sodium bisulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E515": {
+   "e_number": "E515",
+   "name": "E515(ii)",
+   "synonyms": [
+    "Potassium hydrogen sulphate",
+    "Potassium bisulphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E516": {
+   "e_number": "E516",
+   "name": "Calcium sulphate",
+   "synonyms": [
+    "E516",
+    "Gypsum",
+    "Selenite",
+    "Calcium sulfate",
+    "calcium sulfate added to prevent caking"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_sulfate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E517": {
+   "e_number": "E517",
+   "name": "Ammonium sulphate",
+   "synonyms": [
+    "E517",
+    "ammonium sulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E518": {
+   "e_number": "E518",
+   "name": "Magnesium sulphate",
+   "synonyms": [
+    "E518",
+    "Epsom salts",
+    "magnesium sulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E519": {
+   "e_number": "E519",
+   "name": "Copper sulphate",
+   "synonyms": [
+    "E519",
+    "copper(II) sulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E520": {
+   "e_number": "E520",
+   "name": "Aluminium sulphate",
+   "synonyms": [
+    "E520",
+    "Aluminium sulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E521": {
+   "e_number": "E521",
+   "name": "Aluminium sodium sulphate",
+   "synonyms": [
+    "E521",
+    "Soda alum",
+    "Sodium aluminium sulfate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E522": {
+   "e_number": "E522",
+   "name": "Aluminium potassium sulphate",
+   "synonyms": [
+    "E522",
+    "Potassium alum",
+    "Potassium aluminium sulfate",
+    "potash alum"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E523": {
+   "e_number": "E523",
+   "name": "Aluminium ammonium sulphate",
+   "synonyms": [
+    "E523",
+    "ammonium aluminium sulfate"
+   ],
+   "category": "stabiliser",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E524": {
+   "e_number": "E524",
+   "name": "Sodium hydroxide",
+   "synonyms": [
+    "E524",
+    "Caustic soda"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Sodium_hydroxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E525": {
+   "e_number": "E525",
+   "name": "Potassium hydroxide",
+   "synonyms": [
+    "E525"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_hydroxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E526": {
+   "e_number": "E526",
+   "name": "Calcium hydroxide",
+   "synonyms": [
+    "E526",
+    "Slaked lime"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E527": {
+   "e_number": "E527",
+   "name": "Ammonium hydroxide",
+   "synonyms": [
+    "E527",
+    "Aqua ammonia",
+    "ammonia",
+    "household ammonia",
+    "ammonia water",
+    "ammonical liquor",
+    "ammonia liquor",
+    "aqueous ammonia"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E528": {
+   "e_number": "E528",
+   "name": "Magnesium hydroxide",
+   "synonyms": [
+    "E528"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E529": {
+   "e_number": "E529",
+   "name": "Calcium oxide",
+   "synonyms": [
+    "E529"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_oxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E530": {
+   "e_number": "E530",
+   "name": "Magnesium oxide",
+   "synonyms": [
+    "E530",
+    "magnesia"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Magnesium_oxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E535": {
+   "e_number": "E535",
+   "name": "Sodium ferrocyanide",
+   "synonyms": [
+    "E535",
+    "Yellow prussiate of soda"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E536": {
+   "e_number": "E536",
+   "name": "Potassium ferrocyanide",
+   "synonyms": [
+    "E536",
+    "Yellow prussiate of potash"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E537": {
+   "e_number": "E537",
+   "name": "ferrous hexacyanomanganate",
+   "synonyms": [
+    "E537"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E538": {
+   "e_number": "E538",
+   "name": "Calcium ferrocyanide",
+   "synonyms": [
+    "E538",
+    "Yellow prussiate of lime"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E539": {
+   "e_number": "E539",
+   "name": "sodium thiosulfate",
+   "synonyms": [
+    "E539"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E551": {
+   "e_number": "E551",
+   "name": "Silicon dioxide",
+   "synonyms": [
+    "E551",
+    "Silica",
+    "SiO2"
+   ],
+   "category": "carrier",
+   "wikipedia": "https://en.wikipedia.org/wiki/Silicon_dioxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E552": {
+   "e_number": "E552",
+   "name": "Calcium silicate",
+   "synonyms": [
+    "E552"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E553": {
+   "e_number": "E553",
+   "name": "E553(iii)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E553a": {
+   "e_number": "E553a",
+   "name": "E553a(ii)",
+   "synonyms": [
+    "Magnesium trisilicate"
+   ],
+   "category": "thickener",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E553b": {
+   "e_number": "E553b",
+   "name": "Talc",
+   "synonyms": [
+    "E553b",
+    "talcum",
+    "hydrated magnesium silicate"
+   ],
+   "category": "thickener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E554": {
+   "e_number": "E554",
+   "name": "Sodium aluminium silicate",
+   "synonyms": [
+    "E554",
+    "Sodium silicoaluminate",
+    "Sodium aluminosilicate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E555": {
+   "e_number": "E555",
+   "name": "Potassium aluminium silicate",
+   "synonyms": [
+    "E555"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E556": {
+   "e_number": "E556",
+   "name": "Calcium aluminium silicate",
+   "synonyms": [
+    "E556",
+    "Calcium aluminosilicate",
+    "Calcium silicoaluminate",
+    "Aluminium calcium silicate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E557": {
+   "e_number": "E557",
+   "name": "hemimorphite",
+   "synonyms": [
+    "E557",
+    "calamine"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E558": {
+   "e_number": "E558",
+   "name": "Bentonite",
+   "synonyms": [
+    "E558"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E559": {
+   "e_number": "E559",
+   "name": "Aluminium silicate",
+   "synonyms": [
+    "E559",
+    "Kaolin"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E560": {
+   "e_number": "E560",
+   "name": "Potassium silicate",
+   "synonyms": [
+    "E560"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E570": {
+   "e_number": "E570",
+   "name": "Fatty acids",
+   "synonyms": [
+    "E570",
+    "Linear fatty acids",
+    "caprylic acid (C8)",
+    "caprylic acid",
+    "capric acid (C10)",
+    "capric acid",
+    "lauric acid (C12)",
+    "lauric acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E571": {
+   "e_number": "E571",
+   "name": "E571",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E572": {
+   "e_number": "E572",
+   "name": "Magnesium stearate",
+   "synonyms": [
+    "E572"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Magnesium_stearate",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E573": {
+   "e_number": "E573",
+   "name": "Aluminium stearate",
+   "synonyms": [
+    "E573",
+    "Aluminum stearate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E574": {
+   "e_number": "E574",
+   "name": "Gluconic acid",
+   "synonyms": [
+    "E574",
+    "D-gluconic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E575": {
+   "e_number": "E575",
+   "name": "Glucono-delta-lactone",
+   "synonyms": [
+    "E575",
+    "Gluconolactone",
+    "GDL",
+    "D-Gluconic acid delta-lactone"
+   ],
+   "category": "sequestrant",
+   "wikipedia": "https://en.wikipedia.org/wiki/Glucono_delta-lactone",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E576": {
+   "e_number": "E576",
+   "name": "Sodium gluconate",
+   "synonyms": [
+    "E576"
+   ],
+   "category": "sequestrant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E577": {
+   "e_number": "E577",
+   "name": "Potassium gluconate",
+   "synonyms": [
+    "E577"
+   ],
+   "category": "sequestrant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E578": {
+   "e_number": "E578",
+   "name": "calcium gluconate",
+   "synonyms": [
+    "E578"
+   ],
+   "category": "sequestrant",
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_gluconate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E579": {
+   "e_number": "E579",
+   "name": "iron gluconate",
+   "synonyms": [
+    "E579",
+    "ferrous gluconate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Iron(II)_gluconate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E580": {
+   "e_number": "E580",
+   "name": "Magnesium Gluconate",
+   "synonyms": [
+    "E580"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E585": {
+   "e_number": "E585",
+   "name": "Ferrous lactate",
+   "synonyms": [
+    "E585",
+    "Iron-II lactate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Iron(II)_lactate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E586": {
+   "e_number": "E586",
+   "name": "4-hexylresorcinol",
+   "synonyms": [
+    "E586",
+    "4-Hexyl-1\\",
+    "3-benzenediol"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E620": {
+   "e_number": "E620",
+   "name": "Glutamic acid",
+   "synonyms": [
+    "E620",
+    "L-Glutamic acid"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E621": {
+   "e_number": "E621",
+   "name": "Monosodium glutamate",
+   "synonyms": [
+    "E621",
+    "monosodium l-glutamate",
+    "Sodium glutamate",
+    "L-Glutamic acid\\",
+    "monosodium salt",
+    "Glutamate",
+    "MSG Fine"
+   ],
+   "category": "flavour-enhancer",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E622": {
+   "e_number": "E622",
+   "name": "Monopotassium glutamate",
+   "synonyms": [
+    "E622",
+    "Potassium glutamate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E623": {
+   "e_number": "E623",
+   "name": "Calcium diglutamate",
+   "synonyms": [
+    "E623"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E624": {
+   "e_number": "E624",
+   "name": "Monoammonium glutamate",
+   "synonyms": [
+    "E624"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E625": {
+   "e_number": "E625",
+   "name": "Magnesium diglutamate",
+   "synonyms": [
+    "E625"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E626": {
+   "e_number": "E626",
+   "name": "Guanylic acid",
+   "synonyms": [
+    "E626",
+    "guanosine monophosphate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E627": {
+   "e_number": "E627",
+   "name": "Disodium guanylate",
+   "synonyms": [
+    "E627",
+    "Sodium guanylate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Disodium_guanylate",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E628": {
+   "e_number": "E628",
+   "name": "Dipotassium guanylate",
+   "synonyms": [
+    "E628",
+    "Potassium guanylate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E629": {
+   "e_number": "E629",
+   "name": "Calcium guanylate",
+   "synonyms": [
+    "E629"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E630": {
+   "e_number": "E630",
+   "name": "Inosinic acid",
+   "synonyms": [
+    "E630"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E631": {
+   "e_number": "E631",
+   "name": "Disodium inosinate",
+   "synonyms": [
+    "E631",
+    "Sodium inosinate"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Disodium_inosinate",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E632": {
+   "e_number": "E632",
+   "name": "Dipotassium inosinate",
+   "synonyms": [
+    "E632",
+    "Potassium inosinate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E633": {
+   "e_number": "E633",
+   "name": "Calcium inosinate",
+   "synonyms": [
+    "E633"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E634": {
+   "e_number": "E634",
+   "name": "Calcium 5'-ribonucleotide",
+   "synonyms": [
+    "E634",
+    "Calcium 5'-ribonucleotides"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E635": {
+   "e_number": "E635",
+   "name": "Disodium 5'-ribonucleotide",
+   "synonyms": [
+    "E635",
+    "Disodium 5'-ribonucleotides"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Disodium_ribonucleotides",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E636": {
+   "e_number": "E636",
+   "name": "Maltol",
+   "synonyms": [
+    "E636"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E637": {
+   "e_number": "E637",
+   "name": "Ethyl maltol",
+   "synonyms": [
+    "E637"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E638": {
+   "e_number": "E638",
+   "name": "E638",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E639": {
+   "e_number": "E639",
+   "name": "Alanin",
+   "synonyms": [
+    "E369"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E640": {
+   "e_number": "E640",
+   "name": "E640(ii)",
+   "synonyms": [
+    "Sodiumglycinate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E641": {
+   "e_number": "E641",
+   "name": "Leucine",
+   "synonyms": [
+    "E641",
+    "L-Leucine"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Leucine",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E642": {
+   "e_number": "E642",
+   "name": "E642",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E650": {
+   "e_number": "E650",
+   "name": "Zinc acetate",
+   "synonyms": [
+    "E650",
+    "zinc salt"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E710": {
+   "e_number": "E710",
+   "name": "Spiramycin",
+   "synonyms": [
+    "E710"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E713": {
+   "e_number": "E713",
+   "name": "Tylosin",
+   "synonyms": [
+    "E713"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E900": {
+   "e_number": "E900",
+   "name": "Dimethylpolysiloxane and Methylphenylpolysiloxane",
+   "synonyms": [
+    "E900"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E900a": {
+   "e_number": "E900a",
+   "name": "Dimethyl polysiloxane",
+   "synonyms": [
+    "E900a",
+    "Polydimethyl siloxane",
+    "Silicone fluid",
+    "Silicone oil",
+    "Polydimethylsiloxane",
+    "dimethicone",
+    "dimethylpolysiloxane"
+   ],
+   "category": "emulsifier",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E900b": {
+   "e_number": "E900b",
+   "name": "Methylphenylpolysiloxane",
+   "synonyms": [
+    "E900b"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E901": {
+   "e_number": "E901",
+   "name": "white and yellow beeswax",
+   "synonyms": [
+    "E901",
+    "beeswax",
+    "white beeswax",
+    "yellow beeswax",
+    "white wax",
+    "bees wax"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Beeswax",
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E902": {
+   "e_number": "E902",
+   "name": "Candelilla wax",
+   "synonyms": [
+    "E902"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E903": {
+   "e_number": "E903",
+   "name": "Carnauba wax",
+   "synonyms": [
+    "E903",
+    "carnauba wax coating agents"
+   ],
+   "category": "carrier",
+   "wikipedia": "https://en.wikipedia.org/wiki/Carnauba_wax",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E904": {
+   "e_number": "E904",
+   "name": "Shellac",
+   "synonyms": [
+    "E904",
+    "Bleached shellac"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Shellac",
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905": {
+   "e_number": "E905",
+   "name": "Synthetic wax",
+   "synonyms": [
+    "E905",
+    "Hydrocarbon wax",
+    "Fischer-Tropsch wax"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905a": {
+   "e_number": "E905a",
+   "name": "mineral oil",
+   "synonyms": [
+    "E905a"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905b": {
+   "e_number": "E905b",
+   "name": "petroleum jelly",
+   "synonyms": [
+    "E905b",
+    "petrolatum",
+    "white petrolatum",
+    "soft paraffin",
+    "multi-hydrocarbon"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905c": {
+   "e_number": "E905c",
+   "name": "E905c(ii)",
+   "synonyms": [
+    "Paraffin wax"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905d": {
+   "e_number": "E905d",
+   "name": "Mineral oil high viscosity",
+   "synonyms": [
+    "E905d"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905e": {
+   "e_number": "E905e",
+   "name": "Mineral oil medium viscosity",
+   "synonyms": [
+    "E905e"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905f": {
+   "e_number": "E905f",
+   "name": "Mineral oil medium and low viscosity class II",
+   "synonyms": [
+    "E905f"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E905g": {
+   "e_number": "E905g",
+   "name": "Mineral oil medium and low viscosity class III",
+   "synonyms": [
+    "E905g"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E906": {
+   "e_number": "E906",
+   "name": "Benzoin resin",
+   "synonyms": [
+    "E906"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E907": {
+   "e_number": "E907",
+   "name": "Hydrogenated poly-1-decene",
+   "synonyms": [
+    "E907",
+    "Hydrogenated polydec-1-ene",
+    "Crystalline wax"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E908": {
+   "e_number": "E908",
+   "name": "Rice bran wax",
+   "synonyms": [
+    "E908"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E909": {
+   "e_number": "E909",
+   "name": "Spermaceti",
+   "synonyms": [
+    "E909"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E910": {
+   "e_number": "E910",
+   "name": "Wax ester",
+   "synonyms": [
+    "E910"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E911": {
+   "e_number": "E911",
+   "name": "Fatty acid methyl ester",
+   "synonyms": [
+    "E911"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E912": {
+   "e_number": "E912",
+   "name": "Montanic acid esters",
+   "synonyms": [
+    "E912",
+    "Montan acid esters"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E913": {
+   "e_number": "E913",
+   "name": "Lanolin",
+   "synonyms": [
+    "E913",
+    "sheep wool grease",
+    "wool wax",
+    "wool grease"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E914": {
+   "e_number": "E914",
+   "name": "Oxidised polyethylene wax",
+   "synonyms": [
+    "E914"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E915": {
+   "e_number": "E915",
+   "name": "Esters of Colophane",
+   "synonyms": [
+    "E915",
+    "Esters of colophony"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E916": {
+   "e_number": "E916",
+   "name": "Calcium iodate",
+   "synonyms": [
+    "E916"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E917": {
+   "e_number": "E917",
+   "name": "potassium iodate",
+   "synonyms": [
+    "E917"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E918": {
+   "e_number": "E918",
+   "name": "Nitrogen oxides",
+   "synonyms": [
+    "E918"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E919": {
+   "e_number": "E919",
+   "name": "Nitrosyl chloride",
+   "synonyms": [
+    "E919"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E920": {
+   "e_number": "E920",
+   "name": "l-cysteine",
+   "synonyms": [
+    "E920",
+    "L-cysteine hydrochloride",
+    "L-Cysteine",
+    "L-2-Amino-3-mercaptopropionic acid",
+    "L-Cys",
+    "(R)-2-Amino-3-mercaptopropanoic acid",
+    "(2R)-2-amino-3-sulfanylpropanoic acid",
+    "(2R)-2-amino-3-mercaptopropanoic acid"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Cysteine",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E921": {
+   "e_number": "E921",
+   "name": "L-cysteine hydrochloride monohydrate",
+   "synonyms": [
+    "E921"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E922": {
+   "e_number": "E922",
+   "name": "Potassium persulfate",
+   "synonyms": [
+    "E922"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E923": {
+   "e_number": "E923",
+   "name": "ammonium persulfate",
+   "synonyms": [
+    "E923"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E924": {
+   "e_number": "E924",
+   "name": "E924",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_bromate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E924a": {
+   "e_number": "E924a",
+   "name": "Potassium bromate",
+   "synonyms": [
+    "E924a"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Potassium_bromate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E924b": {
+   "e_number": "E924b",
+   "name": "Calcium bromate",
+   "synonyms": [
+    "E924b"
+   ],
+   "category": null,
+   "wikipedia": "https://en.wikipedia.org/wiki/Calcium_bromate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E925": {
+   "e_number": "E925",
+   "name": "Chlorine",
+   "synonyms": [
+    "E925",
+    "element 17"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E926": {
+   "e_number": "E926",
+   "name": "Chlorine dioxide",
+   "synonyms": [
+    "E926"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E927": {
+   "e_number": "E927",
+   "name": "Azodicarbonamide and Carbamide",
+   "synonyms": [
+    "E927"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E927a": {
+   "e_number": "E927a",
+   "name": "Azodicarbonamide",
+   "synonyms": [
+    "E927a"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E927b": {
+   "e_number": "E927b",
+   "name": "Carbamide",
+   "synonyms": [
+    "E927b",
+    "urea"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E928": {
+   "e_number": "E928",
+   "name": "Benzole peroxide",
+   "synonyms": [
+    "E928",
+    "benzoyl peroxide"
+   ],
+   "category": "preservative",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E929": {
+   "e_number": "E929",
+   "name": "acetone peroxide",
+   "synonyms": [
+    "E929",
+    "Mother of Satan",
+    "Triacetone Triperoxide",
+    "Peroxyacetone"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E930": {
+   "e_number": "E930",
+   "name": "calcium peroxide",
+   "synonyms": [
+    "E930"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E931": {
+   "e_number": "E931",
+   "name": "E931",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E932": {
+   "e_number": "E932",
+   "name": "Nitrogen oxide",
+   "synonyms": [
+    "E932"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E938": {
+   "e_number": "E938",
+   "name": "Argon",
+   "synonyms": [
+    "E938",
+    "element 18"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E939": {
+   "e_number": "E939",
+   "name": "Helium",
+   "synonyms": [
+    "E939",
+    "element 2"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E940": {
+   "e_number": "E940",
+   "name": "Dichlorodifluoromethane",
+   "synonyms": [
+    "E940"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E941": {
+   "e_number": "E941",
+   "name": "Nitrogen",
+   "synonyms": [
+    "E941",
+    "nitrogen E941"
+   ],
+   "category": "propellent-gas",
+   "wikipedia": "https://en.wikipedia.org/wiki/Nitrogen",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E942": {
+   "e_number": "E942",
+   "name": "Nitrous oxide",
+   "synonyms": [
+    "E942",
+    "propellent gas E942"
+   ],
+   "category": "antioxidant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Nitrous_oxide",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E943a": {
+   "e_number": "E943a",
+   "name": "Butane",
+   "synonyms": [
+    "E943a"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E943b": {
+   "e_number": "E943b",
+   "name": "Isobutane",
+   "synonyms": [
+    "E943b"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E944": {
+   "e_number": "E944",
+   "name": "Propane",
+   "synonyms": [
+    "E944"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E945": {
+   "e_number": "E945",
+   "name": "chloropentafluoroethane",
+   "synonyms": [
+    "E945"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E946": {
+   "e_number": "E946",
+   "name": "octafluorocyclobutane",
+   "synonyms": [
+    "E946"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E948": {
+   "e_number": "E948",
+   "name": "Oxygen",
+   "synonyms": [
+    "E948",
+    "element 8"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E949": {
+   "e_number": "E949",
+   "name": "Hydrogen",
+   "synonyms": [
+    "E949"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E950": {
+   "e_number": "E950",
+   "name": "Acesulfame k",
+   "synonyms": [
+    "E950",
+    "Acesulfame potassium"
+   ],
+   "category": "sweetener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Acesulfame_potassium",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E951": {
+   "e_number": "E951",
+   "name": "Aspartame",
+   "synonyms": [
+    "E951",
+    "1-Methyl N-L-alpha-aspartyl-L-phenylalanine",
+    "Asp-phe-ome",
+    "3-Amino-N-(alpha-methoxycarbonylphenethyl) succinamic acid",
+    "3-Amino-N-(α-carboxyphenethyl)succinamic acid N-methyl ester",
+    "L-Aspartyl-L-phenylalanine methyl ester",
+    "1-methyl N-L-α-aspartyl-L-phenylalanate",
+    "Aspartylphenylalanine methyl ester"
+   ],
+   "category": "sweetener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Aspartame",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E952": {
+   "e_number": "E952",
+   "name": "E952(iv)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E953": {
+   "e_number": "E953",
+   "name": "isomalt",
+   "synonyms": [
+    "E953"
+   ],
+   "category": "stabiliser,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Isomalt",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E954": {
+   "e_number": "E954",
+   "name": "E954(iv)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E955": {
+   "e_number": "E955",
+   "name": "Sucralose",
+   "synonyms": [
+    "E955"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E956": {
+   "e_number": "E956",
+   "name": "Alitame",
+   "synonyms": [
+    "E956"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E957": {
+   "e_number": "E957",
+   "name": "Thaumatin",
+   "synonyms": [
+    "E957"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E958": {
+   "e_number": "E958",
+   "name": "Glycyrrhizin",
+   "synonyms": [
+    "E958"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E959": {
+   "e_number": "E959",
+   "name": "Neohesperidine dihydrochalcone",
+   "synonyms": [
+    "E959",
+    "Neohesperidin dihydrochalcone",
+    "Neohesperidine DC",
+    "NHDC"
+   ],
+   "category": "sweetener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Neohesperidin_dihydrochalcone",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E960": {
+   "e_number": "E960",
+   "name": "Steviol glycosides",
+   "synonyms": [
+    "E960",
+    "Steviol glycoside",
+    "stevia rebaudiana extract",
+    "stevia leaf extract",
+    "steviol",
+    "stevia"
+   ],
+   "category": "sweetener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Steviol_glycoside",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E960a": {
+   "e_number": "E960a",
+   "name": "Steviol glycosides from Stevia",
+   "synonyms": [
+    "E960a"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E960b": {
+   "e_number": "E960b",
+   "name": "Rebaudioside from multiple gene donors expressed in Yarrowia lipolityca",
+   "synonyms": [
+    "E960b"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E960c": {
+   "e_number": "E960c",
+   "name": "Enzymatically produced steviol glycosides",
+   "synonyms": [
+    "E960c"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E960d": {
+   "e_number": "E960d",
+   "name": "Glucosylated steviol glycosides",
+   "synonyms": [
+    "E960d"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E961": {
+   "e_number": "E961",
+   "name": "Neotame",
+   "synonyms": [
+    "E961"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E962": {
+   "e_number": "E962",
+   "name": "Salt of aspartame-acesulfame",
+   "synonyms": [
+    "E962",
+    "Aspartame-acesulfame",
+    "Aspartame-acesulfame salt",
+    "E-962",
+    "E 962"
+   ],
+   "category": "sweetener",
+   "wikipedia": "https://en.wikipedia.org/wiki/Aspartame-acesulfame_salt",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E963": {
+   "e_number": "E963",
+   "name": "Tagatose",
+   "synonyms": [
+    "E963"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E964": {
+   "e_number": "E964",
+   "name": "Polyglycitol syrup",
+   "synonyms": [
+    "E964"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E965": {
+   "e_number": "E965",
+   "name": "E965(ii)",
+   "synonyms": [
+    "Maltitol syrup"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E966": {
+   "e_number": "E966",
+   "name": "Lactitol",
+   "synonyms": [
+    "E966",
+    "Lactit",
+    "Lactositol"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E967": {
+   "e_number": "E967",
+   "name": "Xylitol",
+   "synonyms": [
+    "E967"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Xylitol",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E968": {
+   "e_number": "E968",
+   "name": "Erythritol",
+   "synonyms": [
+    "E968",
+    "Meso-erythritol",
+    "Tetrahydroxybutane",
+    "E-968",
+    "E 968"
+   ],
+   "category": "humectant,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Erythritol",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E969": {
+   "e_number": "E969",
+   "name": "Advantame",
+   "synonyms": [
+    "E969"
+   ],
+   "category": "sweetener",
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E999": {
+   "e_number": "E999",
+   "name": "E999(ii)",
+   "synonyms": [
+    "Quillaia extract type 2"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1000": {
+   "e_number": "E1000",
+   "name": "Cholic acid",
+   "synonyms": [
+    "E1000"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "no",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1001": {
+   "e_number": "E1001",
+   "name": "E1001(vi)",
+   "synonyms": [
+    "Choline lactate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1100": {
+   "e_number": "E1100",
+   "name": "E1100(vi)",
+   "synonyms": [],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1101": {
+   "e_number": "E1101",
+   "name": "E1101(vi)",
+   "synonyms": [
+    "Proteases from Bacillus subtilis"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1102": {
+   "e_number": "E1102",
+   "name": "Glucose oxidase",
+   "synonyms": [
+    "E1102"
+   ],
+   "category": "antioxidant",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1103": {
+   "e_number": "E1103",
+   "name": "Invertase",
+   "synonyms": [
+    "E1103"
+   ],
+   "category": "stabiliser",
+   "wikipedia": "https://en.wikipedia.org/wiki/Invertase",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1104": {
+   "e_number": "E1104",
+   "name": "lipase",
+   "synonyms": [
+    "E1104"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1105": {
+   "e_number": "E1105",
+   "name": "Lysozyme",
+   "synonyms": [
+    "E1105",
+    "Lysozyme hydrochloride",
+    "E 1105",
+    "E-1105"
+   ],
+   "category": "preservative",
+   "wikipedia": "https://en.wikipedia.org/wiki/Lysozyme",
+   "vegan": "maybe",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1200": {
+   "e_number": "E1200",
+   "name": "Polydextrose",
+   "synonyms": [
+    "E1200",
+    "68424-04-4"
+   ],
+   "category": "humectant,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1201": {
+   "e_number": "E1201",
+   "name": "Polyvinylpyrrolidone",
+   "synonyms": [
+    "E1201",
+    "Povidone",
+    "PVP"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1202": {
+   "e_number": "E1202",
+   "name": "Polyvinylpolypyrrolidone",
+   "synonyms": [
+    "E1202",
+    "Crospovidone",
+    "Cross-linked polyvidone"
+   ],
+   "category": "stabiliser",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1203": {
+   "e_number": "E1203",
+   "name": "Polyvinyl alcohol",
+   "synonyms": [
+    "E1203",
+    "Vinyl alcohol polymer",
+    "PVOH",
+    "PVAl"
+   ],
+   "category": "thickener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1204": {
+   "e_number": "E1204",
+   "name": "Pullulan",
+   "synonyms": [
+    "E1204",
+    "Linear"
+   ],
+   "category": "thickener",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1205": {
+   "e_number": "E1205",
+   "name": "Basic methacrylate copolymer",
+   "synonyms": [
+    "E1205"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1206": {
+   "e_number": "E1206",
+   "name": "Neutral methacrylate copolymer",
+   "synonyms": [
+    "E1206"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1207": {
+   "e_number": "E1207",
+   "name": "Anionic methacrylate copolymer",
+   "synonyms": [
+    "E1207"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1208": {
+   "e_number": "E1208",
+   "name": "Polyvinylpyrrolidone-vinyl acetate copolymer",
+   "synonyms": [
+    "E1208"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1209": {
+   "e_number": "E1209",
+   "name": "Polyvinyl alcohol-polyethylene glycol-graft-co-polymer",
+   "synonyms": [
+    "E1209"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1210": {
+   "e_number": "E1210",
+   "name": "Carbomer",
+   "synonyms": [
+    "E1210"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": null,
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1400": {
+   "e_number": "E1400",
+   "name": "Dextrin",
+   "synonyms": [
+    "E1400",
+    "dextrine"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Dextrin",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1401": {
+   "e_number": "E1401",
+   "name": "Acid-treated modified starch",
+   "synonyms": [
+    "E1401"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1402": {
+   "e_number": "E1402",
+   "name": "Alkaline modified starch",
+   "synonyms": [
+    "E1402"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1403": {
+   "e_number": "E1403",
+   "name": "Bleached starch",
+   "synonyms": [
+    "E1403"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1404": {
+   "e_number": "E1404",
+   "name": "Oxidised starch",
+   "synonyms": [
+    "E1404"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1405": {
+   "e_number": "E1405",
+   "name": "Enzyme treated starch",
+   "synonyms": [
+    "E1405"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1410": {
+   "e_number": "E1410",
+   "name": "Monostarch phosphate",
+   "synonyms": [
+    "E1410"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1411": {
+   "e_number": "E1411",
+   "name": "Distarch glycerol",
+   "synonyms": [
+    "E1411"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1412": {
+   "e_number": "E1412",
+   "name": "Distarch phosphate",
+   "synonyms": [
+    "E1412"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1413": {
+   "e_number": "E1413",
+   "name": "Phosphated distarch phosphate",
+   "synonyms": [
+    "E1413"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1414": {
+   "e_number": "E1414",
+   "name": "Acetylated distarch phosphate",
+   "synonyms": [
+    "E1414"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1420": {
+   "e_number": "E1420",
+   "name": "Acetylated starch",
+   "synonyms": [
+    "E1420"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Acetylated_starch",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1421": {
+   "e_number": "E1421",
+   "name": "mono starch acetate",
+   "synonyms": [
+    "E1421",
+    "Starch acetate esterified with vinyl acetate"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1422": {
+   "e_number": "E1422",
+   "name": "Acetylated distarch adipate",
+   "synonyms": [
+    "E1422"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1423": {
+   "e_number": "E1423",
+   "name": "Acetylated distarch glycerol",
+   "synonyms": [
+    "E1423"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1430": {
+   "e_number": "E1430",
+   "name": "Distarch glycerine",
+   "synonyms": [
+    "E1430"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1440": {
+   "e_number": "E1440",
+   "name": "Hydroxypropyl starch",
+   "synonyms": [
+    "E1440"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1441": {
+   "e_number": "E1441",
+   "name": "Hydroxy propyl distarch glycerine",
+   "synonyms": [
+    "E1441"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1442": {
+   "e_number": "E1442",
+   "name": "Hydroxypropyl distarch phosphate",
+   "synonyms": [
+    "E1442"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1443": {
+   "e_number": "E1443",
+   "name": "Hydroxy propyl distarch glycerol",
+   "synonyms": [
+    "E1443"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1450": {
+   "e_number": "E1450",
+   "name": "Starch sodium octenyl succinate",
+   "synonyms": [
+    "E1450"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1451": {
+   "e_number": "E1451",
+   "name": "Acetylated oxidised starch",
+   "synonyms": [
+    "E1451"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1452": {
+   "e_number": "E1452",
+   "name": "Starch aluminium octenyl succinate",
+   "synonyms": [
+    "E1452"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1499": {
+   "e_number": "E1499",
+   "name": "E14XX",
+   "synonyms": [
+    "Modified Starch"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1503": {
+   "e_number": "E1503",
+   "name": "Castor oil",
+   "synonyms": [
+    "E1503"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1504": {
+   "e_number": "E1504",
+   "name": "ethyl acetate",
+   "synonyms": [
+    "E1504",
+    "ethyl ethanoate"
+   ],
+   "category": "carrier",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1505": {
+   "e_number": "E1505",
+   "name": "Triethyl citrate",
+   "synonyms": [
+    "E1505",
+    "triethyl 2-hydroxypropane-1\\",
+    "2\\",
+    "3-tricarboxylate"
+   ],
+   "category": "carrier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Triethyl_citrate",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1510": {
+   "e_number": "E1510",
+   "name": "Ethanol",
+   "synonyms": [
+    "E1510",
+    "ethyl alcohol",
+    "Methylcarbinol",
+    "Ethyl hydroxide",
+    "Ethyl hydrate"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1517": {
+   "e_number": "E1517",
+   "name": "Glyceryl diacetate",
+   "synonyms": [
+    "E1517"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1518": {
+   "e_number": "E1518",
+   "name": "Glyceryl triacetate",
+   "synonyms": [
+    "E1518",
+    "Triacetin",
+    "glycerin triacetate",
+    "1\\",
+    "2\\",
+    "3-triacetoxypropane"
+   ],
+   "category": "carrier,",
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1519": {
+   "e_number": "E1519",
+   "name": "Benzyl alcohol",
+   "synonyms": [
+    "E1519",
+    "Phenylcarbinol",
+    "Phenylmethyl alcohol",
+    "Benzenemethanol"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1520": {
+   "e_number": "E1520",
+   "name": "Propylene glycol",
+   "synonyms": [
+    "E1520",
+    "Propane-1\\",
+    "2-diol",
+    "Propan-1\\",
+    "2-diol",
+    "1\\",
+    "2-propanediol",
+    "1\\"
+   ],
+   "category": "emulsifier,",
+   "wikipedia": "https://en.wikipedia.org/wiki/Propylene_glycol",
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  },
+  "E1521": {
+   "e_number": "E1521",
+   "name": "Polyethylene glycol",
+   "synonyms": [
+    "E1521"
+   ],
+   "category": null,
+   "wikipedia": null,
+   "vegan": "yes",
+   "source": "Open Food Facts additives taxonomy (CC-BY-SA)"
+  }
+ }
+}
