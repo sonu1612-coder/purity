@@ -1,6 +1,8 @@
 import unittest
+import json
+from unittest.mock import MagicMock, patch
 
-from purity_scan import _normalize_result, _valid_image
+from purity_scan import _call_openai_vision, _call_vision, _normalize_result, _valid_image
 
 
 class ScanServiceTests(unittest.TestCase):
@@ -27,6 +29,31 @@ class ScanServiceTests(unittest.TestCase):
     def test_rejects_scan_without_readable_ingredients(self):
         with self.assertRaisesRegex(ValueError, "No readable ingredient list"):
             _normalize_result({"productName": "Snack", "ingredients": []})
+
+    def test_openai_vision_parses_exact_label_fields(self):
+        content = json.dumps({
+            "choices": [{"message": {"content": json.dumps({
+                "productName": "Chana Masala",
+                "ingredients": [{"name": "Chickpeas"}, {"name": "Tomato"}],
+                "allergenStatements": ["Contains soy"],
+                "unreadableNotes": [],
+                "overallConfidence": "high",
+            })}}]
+        }).encode()
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = content
+        with patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}), patch("purity_scan.urllib.request.urlopen", return_value=response):
+            result = _call_openai_vision(b"\xff\xd8\xfftest", "image/jpeg")
+        self.assertEqual(result["productName"], "Chana Masala")
+        self.assertEqual([item["name"] for item in result["ingredients"]], ["Chickpeas", "Tomato"])
+        self.assertEqual(result["allergenStatements"], ["Contains soy"])
+
+    def test_uses_server_vision_when_tesseract_is_unavailable(self):
+        expected = {"ingredients": [{"name": "Chickpeas"}]}
+        with patch("purity_scan.HAS_TESSERACT", False), patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}), patch("purity_scan._call_openai_vision", return_value=expected) as fallback:
+            result = _call_vision(b"image bytes", "image/jpeg")
+        self.assertEqual(result, expected)
+        fallback.assert_called_once_with(b"image bytes", "image/jpeg")
 
 
 if __name__ == "__main__":

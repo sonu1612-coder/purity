@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import base64
 import json
 import os
 import re
@@ -11,7 +12,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-# Offline OCR support: Tesseract is the ONLY backend - no API key needed
+# Prefer local OCR; use OpenAI vision only as an optional server-side fallback.
 HAS_TESSERACT = False
 
 try:
@@ -88,16 +89,82 @@ def _normalize_result(raw: Any) -> dict[str, Any]:
     }
 
 
+def _call_openai_vision(image_data: bytes, mime: str) -> dict[str, Any]:
+    """Transcribe a label with the server-side OpenAI API; never store the image."""
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("AI-assisted label reading is not configured.")
+    api_base = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1").rstrip("/")
+    model = os.environ.get("OPENAI_VISION_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+
+    prompt = (
+        "Transcribe only text visible on this packaged-food label. Return JSON with "
+        "productName (string), ingredients (array of objects with exact name strings), "
+        "allergenStatements (array of strings), unreadableNotes (array of strings), "
+        "and overallConfidence (low, medium, or high). Do not infer or add ingredients. "
+        "If part of the list is unclear, transcribe only what is legible and describe "
+        "the uncertainty in unreadableNotes."
+    )
+    body = json.dumps({
+        "model": model,
+        "temperature": 0,
+        "max_tokens": 1200,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": "You accurately transcribe food-package labels. Never guess missing label text."},
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {
+                    "url": f"data:{mime};base64,{base64.b64encode(image_data).decode('ascii')}",
+                    "detail": "high",
+                }},
+            ]},
+        ],
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        f"{api_base}/chat/completions",
+        data=body,
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            completion = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"AI-assisted label reading failed (HTTP {exc.code}).") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError("AI-assisted label reading is temporarily unavailable.") from exc
+
+    try:
+        raw = json.loads(completion["choices"][0]["message"]["content"])
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("AI-assisted label reading returned an unusable result.") from exc
+    if not isinstance(raw, dict):
+        raise RuntimeError("AI-assisted label reading returned an unusable result.")
+
+    raw_ingredients = raw.get("ingredients")
+    ingredients = []
+    if isinstance(raw_ingredients, list):
+        for item in raw_ingredients[:24]:
+            name = _safe_text(item.get("name"), 120) if isinstance(item, dict) else _safe_text(item, 120)
+            if name:
+                ingredients.append({"name": name})
+    return {
+        "productName": _safe_text(raw.get("productName"), 140, "Scanned product"),
+        "ingredients": ingredients,
+        "allergenStatements": [_safe_text(x, 120) for x in raw.get("allergenStatements", [])[:12] if isinstance(x, str) and x.strip()] if isinstance(raw.get("allergenStatements"), list) else [],
+        "unreadableNotes": [_safe_text(x, 180) for x in raw.get("unreadableNotes", [])[:6] if isinstance(x, str) and x.strip()] if isinstance(raw.get("unreadableNotes"), list) else [],
+        "overallConfidence": _safe_text(raw.get("overallConfidence"), 16, "medium"),
+    }
+
+
 def _call_vision(image_data: bytes, mime: str) -> dict[str, Any]:
-    """Offline OCR using Tesseract only - NO API KEY NEEDED."""
+    """Prefer local OCR; fall back to OpenAI vision when a server key is set."""
     
     if not HAS_TESSERACT:
-        raise RuntimeError(
-            "Tesseract OCR not available. "
-            "Install pytesseract and Pillow for offline mode: "
-            "`pip install pytesseract pillow`, and install Tesseract binary: "
-            "https://github.com/tesseract-ocr/tesseract"
-        )
+        if os.environ.get("OPENAI_API_KEY"):
+            return _call_openai_vision(image_data, mime)
+        raise RuntimeError("Label reading is unavailable. Please try again later.")
     
     try:
         import io
@@ -168,10 +235,20 @@ def _call_vision(image_data: bytes, mime: str) -> dict[str, Any]:
             "overallConfidence": "high" if has_text and len(ingredients_text) > 20 else ("medium" if has_text else "low"),
         }
         
-        return result
+        if has_text:
+            return result
         
     except Exception as e:
-        raise RuntimeError(f"OCR failed to read the image: {str(e)}. Please upload a clearer photo of the ingredients panel.")
+        if os.environ.get("OPENAI_API_KEY"):
+            try:
+                return _call_openai_vision(image_data, mime)
+            except Exception as fallback_error:
+                raise RuntimeError("The label could not be read. Try a closer, sharper photo of the ingredients panel.") from fallback_error
+        raise RuntimeError("OCR failed to read the image. Please upload a clearer photo of the ingredients panel.") from e
+
+    if os.environ.get("OPENAI_API_KEY"):
+        return _call_openai_vision(image_data, mime)
+    return result
 
 
 def _pubmed(ingredients: list[str]) -> list[dict[str, Any]]:
